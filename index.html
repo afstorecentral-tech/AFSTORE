@@ -359,14 +359,13 @@ body.drawer-open{overflow:hidden}
     <div class="drawer-foot">Tus accesos principales de AFSTORE.</div>
   </div>
   <div id="adminMenu" hidden>
-    <div class="drawer-caption">ZONA PRIVADA · AFSTORE CENTRAL</div>
-    <div class="right-menu-list">
-      <div class="right-menu-link" style="height:auto;align-items:flex-start;padding:17px 13px;line-height:1.6">
-        <span class="right-menu-icon">◆</span>
-        <span><strong>Acceso de administrador</strong><br><span style="font-size:10px;color:#89848f">Este menú es exclusivo de la cuenta autorizada. Aquí irán las herramientas para gestionar AFSTORE.</span></span>
-      </div>
-    </div>
-    <div class="drawer-foot">Sesión administrativa protegida.</div>
+    <div class="drawer-caption">GESTIÓN DE AFSTORE CENTRAL</div>
+    <nav class="right-menu-list">
+      <a class="right-menu-link" href="#admin-soporte" data-admin-target="admin-support"><span class="right-menu-icon">✉</span><span><strong>Atención al cliente</strong><small style="display:block;margin:4px 0 0;font-size:10px;color:#89848f">Bandeja de consultas y respuestas</small></span><small>›</small></a>
+      <a class="right-menu-link" href="#admin-proveedores" data-admin-target="admin-providers"><span class="right-menu-icon">▣</span><span><strong>Proveedores</strong><small style="display:block;margin:4px 0 0;font-size:10px;color:#89848f">Gestionar tus proveedores</small></span><small>›</small></a>
+      <a class="right-menu-link" href="#admin-panel" data-admin-target="admin-dashboard"><span class="right-menu-icon">◆</span><span><strong>Panel de administrador</strong><small style="display:block;margin:4px 0 0;font-size:10px;color:#89848f">Resumen y control de la tienda</small></span><small>›</small></a>
+    </nav>
+    <div class="drawer-foot">Zona privada. Solo accesible con tu cuenta de administrador.</div>
   </div>
 </aside>
 <main>
@@ -415,6 +414,9 @@ body.drawer-open{overflow:hidden}
     <div class="favorite-grid" id="favoriteGrid"></div>
   </div>
 </section>
+<section class="page-view admin-page" id="adminSupportView" hidden><div class="container"><a class="page-back" href="#inicio" data-admin-back>← Volver</a><div class="section-kicker">ZONA PRIVADA · AFSTORE</div><h1 class="page-title">Atención al cliente</h1><p class="page-intro">Aquí se centralizarán las consultas que envíen los clientes y podrás responderlas desde AFSTORE.</p><div class="empty-state"><div class="empty-heart">✉</div><h3>Bandeja de consultas</h3><p>La sección ya está incorporada al menú. El siguiente paso es conectar el formulario de clientes y habilitar la lectura y respuesta de mensajes.</p></div></div></section>
+<section class="page-view admin-page" id="adminProvidersView" hidden><div class="container"><a class="page-back" href="#inicio" data-admin-back>← Volver</a><div class="section-kicker">ZONA PRIVADA · AFSTORE</div><h1 class="page-title">Proveedores</h1><p class="page-intro">Administra desde aquí los proveedores de AFSTORE.</p><div class="empty-state"><div class="empty-heart">▣</div><h3>Gestión de proveedores</h3><p>La sección ya está incorporada al menú. El siguiente paso es conectar el registro, edición y eliminación de proveedores en Supabase.</p></div></div></section>
+<section class="page-view admin-page" id="adminDashboardView" hidden><div class="container"><a class="page-back" href="#inicio" data-admin-back>← Volver</a><div class="section-kicker">ZONA PRIVADA · AFSTORE</div><h1 class="page-title">Panel de administrador</h1><p class="page-intro">Aquí construiremos el resumen general y las herramientas de control de AFSTORE cuando estén listas las otras secciones.</p><div class="empty-state"><div class="empty-heart">◆</div><h3>Panel de administrador</h3><p>El panel principal se desarrollará al final, tal como habíamos planteado.</p></div></div></section>
 <section class="page-view" id="supportView" hidden>
   <div class="container">
     <a class="page-back" href="#inicio" data-go-home>← Volver a la tienda</a>
@@ -667,9 +669,9 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(drawer.c
 function chooseCategory(category){document.querySelectorAll('.category-link').forEach(link=>link.classList.toggle('active',link.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts();closeCatalog()}
 document.querySelectorAll('.catalog-drawer [data-category]').forEach(link=>link.addEventListener('click',()=>chooseCategory(link.dataset.category)));
 
-function showPage(page){document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';document.getElementById('addressesView').hidden=page!=='addresses';document.getElementById('productDetailView').hidden=page!=='product';document.getElementById('cartView').hidden=page!=='cart';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites();if(page==='addresses'){renderAddresses();if(!currentUser)openAuth('login','Inicia sesión para gestionar tus direcciones.')}if(page==='cart')renderCart();if(page==='product')renderReviews()}
+function showPage(page){const adminPages=['admin-support','admin-providers','admin-dashboard'];if(adminPages.includes(page)&&(!currentUser||!isAdmin)){notify('No tienes permiso para acceder a esta sección.');page='home'}document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';document.getElementById('addressesView').hidden=page!=='addresses';document.getElementById('productDetailView').hidden=page!=='product';document.getElementById('cartView').hidden=page!=='cart';document.getElementById('adminSupportView').hidden=page!=='admin-support';document.getElementById('adminProvidersView').hidden=page!=='admin-providers';document.getElementById('adminDashboardView').hidden=page!=='admin-dashboard';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites();if(page==='addresses'){renderAddresses();if(!currentUser)openAuth('login','Inicia sesión para gestionar tus direcciones.')}if(page==='cart')renderCart();if(page==='product')renderReviews()}
 document.querySelectorAll('[data-right-home],[data-go-home]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage('home')}));
-document.querySelectorAll('[data-view-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=link.dataset.viewTarget;showPage(target==='favoritos'?'favorites':target==='direcciones'?'addresses':'support')}));
+document.querySelectorAll('[data-view-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=link.dataset.viewTarget;showPage(target==='favoritos'?'favorites':target==='direcciones'?'addresses':'support')}));document.querySelectorAll('[data-admin-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage(link.dataset.adminTarget)}));document.querySelectorAll('[data-admin-back]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage('home')}));
 document.getElementById('supportForm').addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.reportValidity())return;notify('El formulario está diseñado, pero el envío aún no está conectado.');});
 renderFavorites();
 
