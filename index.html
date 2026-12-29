@@ -255,9 +255,30 @@ body.drawer-open{overflow:hidden}
 .review-form textarea{min-height:95px;resize:vertical}
 .review-list{display:grid;gap:12px;margin-top:22px}
 .review-item{border-top:1px solid #f0eef2;padding-top:12px}
-.review-stars{color:#8a62bb;letter-spacing:2px}
+.review-stars{color:#8a62bb;letter-spacing:2px}.review-meta{display:flex;align-items:center;gap:12px;font-size:12px;color:#39323f}.review-meta .review-stars{font-size:13px}
 .review-item p{font-size:12px;line-height:1.6;color:#625d68;margin:6px 0}
 @media(max-width:700px){.product-detail{grid-template-columns:1fr;padding:14px;gap:16px}.detail-image,.detail-image img{min-height:220px;height:220px}.detail-info h2{font-size:24px}.cart-row{grid-template-columns:60px 1fr auto;gap:9px}.cart-row img{width:60px;height:60px}.review-panel{padding:16px}}
+
+
+/* ACCESO DE CLIENTES */
+.auth-overlay{position:fixed;inset:0;z-index:1200;background:rgba(22,17,29,.48);display:grid;place-items:center;padding:18px}
+.auth-overlay[hidden]{display:none}
+.auth-modal{width:min(100%,440px);background:#fff;border:1px solid #e9e5ed;border-radius:10px;padding:28px;box-shadow:0 24px 80px rgba(20,12,30,.2);position:relative}
+.auth-close{position:absolute;right:16px;top:14px;border:0;background:transparent;font-size:25px;color:#777;cursor:pointer}
+.auth-brand{font-size:20px;font-weight:800;letter-spacing:-.7px;color:#222;margin:0 0 7px}.auth-brand span{color:#8053ad}
+.auth-modal h2{font-size:23px;margin:12px 0 6px;color:#25212a}.auth-intro{font-size:12px;color:#77717e;line-height:1.6;margin:0 0 18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e9e5ed;margin-bottom:18px}
+.auth-tabs button{border:0;background:transparent;padding:12px 8px;color:#777;font:600 12px inherit;cursor:pointer;border-bottom:2px solid transparent}
+.auth-tabs button.active{color:#70449e;border-color:#8053ad}
+.auth-form{display:grid;gap:12px}.auth-form[hidden]{display:none}
+.auth-field{display:grid;gap:6px}.auth-field label{font-size:11px;font-weight:700;color:#514b58}
+.auth-field input{width:100%;height:43px;border:1px solid #e4dfe8;border-radius:5px;padding:0 12px;font:13px inherit;color:#28232d;background:#fff}
+.auth-field input:focus{outline:2px solid #d9c8ea;border-color:#8053ad}
+.auth-submit{width:100%;justify-content:center;margin-top:4px}
+.auth-message{font-size:12px;line-height:1.5;color:#6b4c8c;background:#f7f3fa;border-radius:5px;padding:10px 12px;margin:14px 0 0}
+.auth-message:empty{display:none}
+.auth-signout{border:1px solid #e5e0e9;background:#fff;color:#5e5268;border-radius:5px;padding:10px 14px;font-size:12px;cursor:pointer}
+@media(max-width:520px){.auth-modal{padding:23px 18px}.auth-modal h2{font-size:21px}}
 
 </style>
 </head>
@@ -382,8 +403,60 @@ body.drawer-open{overflow:hidden}
   </div>
   <div class="footer-bottom"><span>© 2026 AFSTORE CENTRAL</span><span>Vista previa de la tienda</span></div>
 </div></footer>
+
+<div class="auth-overlay" id="authOverlay" hidden>
+  <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" type="button" aria-label="Cerrar">×</button>
+    <p class="auth-brand">AF<span>STORE</span></p>
+    <h2 id="authTitle">Bienvenido a AFSTORE</h2>
+    <p class="auth-intro">Inicia sesión o crea tu cuenta para guardar favoritos, usar el carrito y publicar valoraciones.</p>
+    <div class="auth-tabs" role="tablist">
+      <button id="loginTab" class="active" type="button" role="tab" aria-selected="true">Iniciar sesión</button>
+      <button id="signupTab" type="button" role="tab" aria-selected="false">Crear cuenta</button>
+    </div>
+    <form class="auth-form" id="loginForm">
+      <div class="auth-field"><label for="loginUsername">Nombre de usuario</label><input id="loginUsername" name="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="Tu usuario"></div>
+      <div class="auth-field"><label for="loginPassword">Contraseña</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+      <button class="primary auth-submit" type="submit">Entrar en mi cuenta <span>→</span></button>
+    </form>
+    <form class="auth-form" id="signupForm" hidden>
+      <div class="auth-field"><label for="signupUsername">Nombre de usuario</label><input id="signupUsername" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.-]+" required placeholder="Entre 3 y 24 caracteres"></div>
+      <div class="auth-field"><label for="signupEmail">Correo electrónico</label><input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="160" required placeholder="nombre@correo.com"></div>
+      <div class="auth-field"><label for="signupPassword">Contraseña</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo 8 caracteres"></div>
+      <button class="primary auth-submit" type="submit">Crear mi cuenta <span>→</span></button>
+    </form>
+    <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+    <button class="auth-signout" id="signOutBtn" type="button" hidden>Cerrar sesión</button>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.90.1";
+
+const supabase = createClient("https://tpgnjvqwjnhbkedpiezr.supabase.co", "sb_publishable_LIJExcT9HxHdyB30U3AHGw_BLP5-Xgw", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+let currentUser = null;
+let currentUsername = "";
+const authOverlay = document.getElementById("authOverlay");
+const authMessage = document.getElementById("authMessage");
+function authNotice(message){ authMessage.textContent = message || ""; }
+function setAuthMode(mode){ const login = mode === "login"; document.getElementById("loginForm").hidden = !login; document.getElementById("signupForm").hidden = login; document.getElementById("loginTab").classList.toggle("active",login); document.getElementById("signupTab").classList.toggle("active",!login); document.getElementById("loginTab").setAttribute("aria-selected",String(login)); document.getElementById("signupTab").setAttribute("aria-selected",String(!login)); document.getElementById("authTitle").textContent = login ? "Bienvenido a AFSTORE" : "Crea tu cuenta"; authNotice(""); }
+function openAuth(mode="login", message=""){ setAuthMode(mode); authNotice(message); authOverlay.hidden=false; document.body.style.overflow="hidden"; setTimeout(()=>document.querySelector(mode==="login"?"#loginUsername":"#signupUsername")?.focus(),30); }
+function closeAuth(){ authOverlay.hidden=true; document.body.style.overflow=""; }
+function updateAccountUI(){ const button=document.getElementById("accountBtn"); const label=button.querySelector("span"); label.textContent=currentUser ? (currentUsername ? "@"+currentUsername : "Mi cuenta") : "Mi cuenta"; button.setAttribute("aria-label",currentUser ? "Cuenta de "+(currentUsername||"cliente") : "Mi cuenta"); document.getElementById("signOutBtn").hidden=!currentUser; document.getElementById("loginForm").hidden=!!currentUser; document.getElementById("signupForm").hidden=!!currentUser; document.getElementById("loginTab").parentElement.hidden=!!currentUser; document.getElementById("authTitle").textContent=currentUser ? "Tu cuenta AFSTORE" : "Bienvenido a AFSTORE"; if(currentUser) authNotice("Sesión iniciada como @"+(currentUsername||"cliente")+"."); }
+async function refreshAuth(){ const {data:{session}}=await supabase.auth.getSession(); currentUser=session?.user||null; currentUsername=currentUser?.user_metadata?.username||""; if(currentUser&&!currentUsername){ const {data}=await supabase.from("profiles").select("username").eq("id",currentUser.id).maybeSingle(); currentUsername=data?.username||""; } updateAccountUI(); }
+supabase.auth.onAuthStateChange((_event,session)=>{ currentUser=session?.user||null; currentUsername=currentUser?.user_metadata?.username||""; updateAccountUI(); });
+document.getElementById("loginTab").addEventListener("click",()=>setAuthMode("login"));
+document.getElementById("signupTab").addEventListener("click",()=>setAuthMode("signup"));
+document.getElementById("authClose").addEventListener("click",closeAuth);
+authOverlay.addEventListener("click",event=>{if(event.target===authOverlay)closeAuth()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!authOverlay.hidden)closeAuth()});
+document.getElementById("accountBtn").addEventListener("click",()=>{if(currentUser)openAuth("login");else openAuth("login")});
+document.getElementById("signOutBtn").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){authNotice("No se pudo cerrar la sesión. Inténtalo de nuevo.");return}currentUser=null;currentUsername="";updateAccountUI();authNotice("Has cerrado sesión.");setTimeout(closeAuth,700)});
+document.getElementById("signupForm").addEventListener("submit",async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const username=form.username.value.trim().toLowerCase(),email=form.email.value.trim(),password=form.password.value;const submit=form.querySelector("button[type=submit]");submit.disabled=true;submit.textContent="Creando cuenta…";authNotice("");try{const {data,error}=await supabase.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(data.session){currentUser=data.user;currentUsername=username;updateAccountUI();authNotice("¡Cuenta creada! Ya tienes la sesión iniciada.");setTimeout(closeAuth,900)}else{authNotice("La cuenta se ha creado. Si aparece una solicitud de confirmación, hay que desactivar Confirm email en Authentication → Sign In / Providers → Email.");}form.reset()}catch(error){authNotice(error.message||"No se pudo crear la cuenta. Comprueba los datos e inténtalo otra vez.")}finally{submit.disabled=false;submit.innerHTML="Crear mi cuenta <span>→</span>"}});
+document.getElementById("loginForm").addEventListener("submit",async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const username=form.username.value.trim().toLowerCase(),password=form.password.value;const submit=form.querySelector("button[type=submit]");submit.disabled=true;submit.textContent="Comprobando…";authNotice("");try{const {data,error}=await supabase.functions.invoke("login-with-username",{body:{username,password}});if(error)throw error;if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error("No se recibió una sesión válida.");const {error:sessionError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(sessionError)throw sessionError;currentUser=data.user|| (await supabase.auth.getUser()).data.user;currentUsername=username;updateAccountUI();authNotice("¡Has iniciado sesión!");form.reset();setTimeout(closeAuth,700)}catch(error){authNotice("No se pudo iniciar sesión. Revisa tu usuario y contraseña o comprueba que la función de acceso esté desplegada.")}finally{submit.disabled=false;submit.innerHTML="Entrar en mi cuenta <span>→</span>"}});
+refreshAuth();
+
 const toast=document.getElementById('toast');let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
 
@@ -394,13 +467,13 @@ function saveFavorites(){try{localStorage.setItem(favoriteStorageKey,JSON.string
 function makeHeartButton(productId){const button=document.createElement('button');button.type='button';button.className='favorite-heart';button.dataset.favorite=productId;button.setAttribute('aria-label','Añadir a favoritos');button.innerHTML='<span>♡</span>';return button}
 function syncFavoriteButtons(){document.querySelectorAll('[data-favorite]').forEach(button=>{const saved=favoriteIds.includes(button.dataset.favorite);button.classList.toggle('is-favorite',saved);button.querySelector('span').textContent=saved?'♥':'♡';button.setAttribute('aria-label',saved?'Quitar de favoritos':'Añadir a favoritos');button.setAttribute('aria-pressed',String(saved))})}
 function renderFavorites(){const grid=document.getElementById('favoriteGrid');const empty=document.getElementById('favoritesEmpty');grid.innerHTML='';const products=[...document.querySelectorAll('#productGrid .product')];const saved=products.filter(card=>favoriteIds.includes(card.dataset.productId));empty.hidden=saved.length>0;saved.forEach(card=>{const copy=card.cloneNode(true);const oldButton=copy.querySelector('[data-favorite]');if(oldButton)oldButton.remove();const image=copy.querySelector('.product-image');image.appendChild(makeHeartButton(card.dataset.productId));copy.querySelector('[data-demo]')?.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.'));grid.appendChild(copy)});syncFavoriteButtons()}
-function toggleFavorite(productId){if(favoriteIds.includes(productId)){favoriteIds=favoriteIds.filter(id=>id!==productId);notify('Producto eliminado de tus favoritos.')}else{favoriteIds.push(productId);notify('Producto guardado en tus favoritos.')}saveFavorites();renderFavorites();if(productId==='afstore-phone-x1'&&document.getElementById('detailFavorite'))syncDetailFavorite()}
+function toggleFavorite(productId){if(!currentUser){openAuth('login','Inicia sesión para guardar productos en tus favoritos.');return}if(favoriteIds.includes(productId)){favoriteIds=favoriteIds.filter(id=>id!==productId);notify('Producto eliminado de tus favoritos.')}else{favoriteIds.push(productId);notify('Producto guardado en tus favoritos.')}saveFavorites();renderFavorites();if(productId==='afstore-phone-x1'&&document.getElementById('detailFavorite'))syncDetailFavorite()}
 document.querySelectorAll('#productGrid .product').forEach((card,index)=>{if(!card.dataset.productId)card.dataset.productId='afstore-demo-'+(index+1);if(!card.querySelector('[data-favorite]'))card.querySelector('.product-image').appendChild(makeHeartButton(card.dataset.productId))});
 document.addEventListener('click',event=>{const button=event.target.closest('[data-favorite]');if(button){event.preventDefault();toggleFavorite(button.dataset.favorite)}});
 
 document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.')));
 document.getElementById('accountBtn').addEventListener('click',()=>notify('El acceso de clientes todavía no está configurado.'));
-document.getElementById('cartBtn').addEventListener('click',()=>showPage('cart'));
+document.getElementById('cartBtn').addEventListener('click',()=>{if(!currentUser){openAuth('login','Inicia sesión para utilizar tu carrito.');return}showPage('cart')});
 const searchInput=document.getElementById('searchInput');
 function filterProducts(){const term=searchInput.value.trim().toLocaleLowerCase('es');let count=0;document.querySelectorAll('.product').forEach(card=>{const match=(card.dataset.name+' '+card.dataset.category).toLocaleLowerCase('es').includes(term);card.hidden=!match;if(match)count++});if(term&&count===0)notify('No hay coincidencias en esta vista previa.')}
 document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterProducts();document.getElementById('productos').scrollIntoView({behavior:'smooth'})});
@@ -436,7 +509,7 @@ let cartItems=[];try{cartItems=JSON.parse(localStorage.getItem('afstore_demo_car
 let reviews=[];try{reviews=JSON.parse(localStorage.getItem('afstore_demo_reviews')||'[]')}catch(error){reviews=[]}reviews=reviews.map(review=>({...review,productId:review.productId||'afstore-phone-x1'}));
 renderProductRatings();
 function saveCart(){localStorage.setItem('afstore_demo_cart',JSON.stringify(cartItems))}
-function addPhone(){const item=cartItems.find(x=>x.id===phoneId);if(item)item.quantity++;else cartItems.push({id:phoneId,name:'AF Phone X1',price:phonePrice,quantity:1});saveCart();renderCart();notify('AF Phone X1 añadido al carrito.')}
+function addPhone(){if(!currentUser){openAuth('login','Inicia sesión para añadir productos al carrito.');return}const item=cartItems.find(x=>x.id===phoneId);if(item)item.quantity++;else cartItems.push({id:phoneId,name:'AF Phone X1',price:phonePrice,quantity:1});saveCart();renderCart();notify('AF Phone X1 añadido al carrito.')}
 function renderCart(){const list=document.getElementById('cartList'),empty=document.getElementById('cartEmpty'),summary=document.getElementById('cartSummary');list.innerHTML='';empty.hidden=cartItems.length>0;summary.hidden=cartItems.length===0;cartItems.forEach(item=>{const row=document.createElement('div');row.className='cart-row';row.innerHTML='<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=240&q=75" alt=""><div><h3>'+item.name+'</h3><p>'+item.price.toFixed(2).replace('.',',')+' € · Cantidad: '+item.quantity+'</p></div><button class="cart-remove" type="button" data-remove-cart="'+item.id+'">Eliminar</button>';list.appendChild(row)});const total=cartItems.reduce((sum,item)=>sum+item.price*item.quantity,0);document.getElementById('cartTotal').textContent=total.toFixed(2).replace('.',',')+' €'}
 document.getElementById('addPhoneToCart').addEventListener('click',addPhone);
 document.getElementById('cartList').addEventListener('click',event=>{const button=event.target.closest('[data-remove-cart]');if(!button)return;cartItems=cartItems.filter(item=>item.id!==button.dataset.removeCart);saveCart();renderCart();notify('Producto eliminado del carrito.')});
@@ -449,8 +522,8 @@ function ratingSummary(id){const items=productReviews(id);if(!items.length)retur
 function renderProductRatings(){document.querySelectorAll('#productGrid .product').forEach(card=>{const id=card.dataset.productId;const summary=ratingSummary(id);let line=card.querySelector('.product-rating');if(!line){line=document.createElement('div');line.className='product-rating';const title=card.querySelector('h3');if(title)title.before(line)}line.innerHTML=summary.count?'<span class="rating-stars">★★★★★</span><strong>'+summary.average.toFixed(1)+'</strong><span>('+summary.count+' valoraciones)</span>':'<span class="rating-stars">☆☆☆☆☆</span><span>0 valoraciones</span>'})}
 function paintRating(){document.querySelectorAll('#ratingPicker [data-rating]').forEach(button=>{const active=Number(button.dataset.rating)<=selectedRating;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(Number(button.dataset.rating)===selectedRating))});document.getElementById('ratingHint').textContent=selectedRating?selectedRating+' de 5 estrellas':'Pulsa las estrellas para puntuar.';document.getElementById('reviewRating').value=selectedRating||''}
 document.getElementById('ratingPicker').addEventListener('click',event=>{const button=event.target.closest('[data-rating]');if(!button)return;selectedRating=Number(button.dataset.rating);paintRating()});
-function renderReviews(){const list=document.getElementById('reviewList'),phoneReviews=productReviews(phoneId);list.innerHTML='';if(!phoneReviews.length)list.innerHTML='<p class="support-note">Todavía no hay valoraciones. ¡Sé el primero en opinar!</p>';phoneReviews.forEach(review=>{const item=document.createElement('div');item.className='review-item';const stars='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);const safe=document.createElement('p');safe.textContent=review.comment;item.innerHTML='<div class="review-stars">'+stars+'</div>';item.appendChild(safe);list.appendChild(item)});const summary=ratingSummary(phoneId);document.getElementById('averageRating').textContent=summary.count?summary.average.toFixed(1)+'/5 ('+summary.count+' valoraciones)':'0 valoraciones';renderProductRatings();syncDetailFavorite()}
-document.getElementById('reviewForm').addEventListener('submit',event=>{event.preventDefault();const rating=Number(document.getElementById('reviewRating').value),comment=document.getElementById('reviewComment').value.trim();if(!rating){notify('Selecciona las estrellas que quieras dar.');return}if(!comment){document.getElementById('reviewComment').focus();return}reviews.push({productId:phoneId,rating,comment});localStorage.setItem('afstore_demo_reviews',JSON.stringify(reviews));event.currentTarget.reset();selectedRating=0;paintRating();renderReviews();notify('Tu valoración se ha guardado.')});
+function renderReviews(){const list=document.getElementById('reviewList'),phoneReviews=productReviews(phoneId);list.innerHTML='';if(!phoneReviews.length)list.innerHTML='<p class="support-note">Todavía no hay valoraciones. ¡Sé el primero en opinar!</p>';phoneReviews.forEach(review=>{const item=document.createElement('div');item.className='review-item';const stars='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);const safe=document.createElement('p');safe.textContent=review.comment;item.innerHTML='<div class="review-meta"><strong>@'+(review.username||'cliente')+'</strong><span class="review-stars">'+stars+'</span></div>';item.appendChild(safe);list.appendChild(item)});const summary=ratingSummary(phoneId);document.getElementById('averageRating').textContent=summary.count?summary.average.toFixed(1)+'/5 ('+summary.count+' valoraciones)':'0 valoraciones';renderProductRatings();syncDetailFavorite()}
+document.getElementById('reviewForm').addEventListener('submit',event=>{event.preventDefault();if(!currentUser){openAuth('login','Inicia sesión para publicar una valoración.');return}const rating=Number(document.getElementById('reviewRating').value),comment=document.getElementById('reviewComment').value.trim();if(!rating){notify('Selecciona las estrellas que quieras dar.');return}if(!comment){document.getElementById('reviewComment').focus();return}reviews.push({productId:phoneId,rating,comment,username:currentUsername||'cliente'});localStorage.setItem('afstore_demo_reviews',JSON.stringify(reviews));event.currentTarget.reset();selectedRating=0;paintRating();renderReviews();notify('Tu valoración se ha guardado.')});
 document.querySelectorAll('[data-open-product]').forEach(button=>button.addEventListener('click',()=>showPage('product')));
 document.getElementById('productGrid').addEventListener('click',event=>{if(event.target.closest('[data-open-product]'))showPage('product')});
 
