@@ -25,6 +25,31 @@
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#292331;color:#fff;padding:12px 18px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:40;box-shadow:0 6px 24px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.header-main{grid-template-columns:160px 1fr 130px;gap:15px}.header-actions{gap:10px}.nav-inner{gap:22px}.hero-panel{min-height:330px}.hero-copy{padding-left:6%}.hero-visual img{height:300px}.category-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.container{width:calc(100% - 30px)}.topline{font-size:10px}.header-main{height:68px;grid-template-columns:1fr auto;gap:10px}.brand{font-size:24px}.search-wrap{grid-column:1/-1;grid-row:2;margin-bottom:10px}.header-main{height:auto;padding:14px 0;}.header-actions{grid-column:2;grid-row:1}.header-action span.label-text{display:none}.nav-inner{height:42px;overflow-x:auto;gap:22px;white-space:nowrap}.nav-inner a{font-size:11px}.hero{padding-top:15px}.hero-panel{grid-template-columns:1fr}.hero-copy{padding:32px 25px 10px}.hero h1{font-size:36px;letter-spacing:-1.5px}.hero-copy p{font-size:12px}.hero-visual{min-height:210px;padding:0 16px 15px}.hero-visual img{height:205px;mask-image:linear-gradient(180deg,transparent 0%,black 18%)}.hero-chip{right:22px;bottom:20px;font-size:9px;padding:9px 11px}.trust-strip{grid-template-columns:1fr;gap:14px;padding:15px;margin-bottom:28px}.trust-item{border-right:0;justify-content:flex-start;padding-left:12px}.section{padding:15px 0 35px}.section-heading h2{font-size:21px}.section-heading p{display:none}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{padding:12px 10px;gap:9px}.category-icon{width:39px;height:39px;flex-basis:39px;font-size:19px}.category-card strong{font-size:11px}.category-card small{font-size:9px}.catalogue{padding:30px 0}.product-grid{gap:10px}.product-image{height:145px}.product-image img{padding:12px}.product-info{padding:11px}.product-info h3{font-size:11px}.promo-card{display:block;padding:24px}.promo-card h2{font-size:20px}.promo-card .btn-primary{margin-top:17px}.footer-main{grid-template-columns:1fr 1fr;gap:20px}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{display:block;line-height:2}}
+
+/* Catálogo lateral estilo marketplace */
+.catalog-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px;align-items:start}
+.catalog-sidebar{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 0;position:sticky;top:145px}
+.sidebar-title{padding:10px 18px 15px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--purple);border-bottom:1px solid #f0edf3;margin-bottom:5px}
+.sidebar-title span{font-size:15px;margin-right:8px}
+.sidebar-link{display:flex;align-items:center;gap:11px;padding:11px 17px;font-size:12px;font-weight:600;color:#514c58;transition:.15s;border-left:3px solid transparent}
+.sidebar-link>span:first-child{width:20px;text-align:center;font-size:15px}
+.sidebar-link:hover,.sidebar-link.active{background:#f7f2fc;color:var(--purple);border-left-color:var(--purple)}
+.side-arrow{margin-left:auto;color:#aaa;font-size:17px}
+.catalog-main{min-width:0}
+.catalog-welcome{background:linear-gradient(110deg,#f3eef9,#faf7fd);border-radius:11px;padding:27px 30px;margin-bottom:16px}
+.catalog-welcome h2{font-family:Manrope,sans-serif;font-size:26px;letter-spacing:-.8px;margin:8px 0}
+.catalog-welcome p{font-size:12px;color:#777080;margin:0 0 17px}
+.catalog-welcome .btn-primary{padding:10px 15px;font-size:11px}
+.catalog-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.catalog-feature{min-height:112px;border-radius:10px;padding:17px;display:grid;grid-template-columns:43px 1fr;grid-template-rows:auto auto;column-gap:12px;align-content:center;border:1px solid #efedf2;transition:.2s}
+.catalog-feature:hover{transform:translateY(-2px);box-shadow:0 7px 22px #3320440c;border-color:#d6c5e9}
+.catalog-feature>span{grid-row:1/3;align-self:center;width:43px;height:43px;border-radius:9px;background:#ffffffb8;display:grid;place-items:center;font-size:22px}
+.catalog-feature strong{font-size:13px;align-self:end}
+.catalog-feature small{font-size:10px;color:#777080;margin-top:5px}
+.feature-tech{background:#f2eef9}.feature-home{background:#f8f2ed}.feature-sport{background:#edf5f0}.feature-fun{background:#f0f1fa}
+@media(max-width:900px){.catalog-layout{grid-template-columns:210px minmax(0,1fr);gap:16px}.catalog-sidebar{top:130px}.catalog-welcome{padding:22px}.catalog-welcome h2{font-size:22px}}
+@media(max-width:600px){.catalog-layout{grid-template-columns:1fr;gap:14px}.catalog-sidebar{position:static;padding:8px 0}.sidebar-title{padding:8px 13px 10px}.catalog-sidebar{display:flex;flex-wrap:wrap;align-items:center}.sidebar-title{width:100%}.sidebar-link{padding:9px 10px;font-size:10px;flex:1 1 31%;border-left:0;border-radius:5px;gap:5px;white-space:nowrap}.sidebar-link>span:first-child{width:auto;font-size:13px}.side-arrow{display:none}.catalog-welcome{padding:20px}.catalog-welcome h2{font-size:21px}.catalog-feature-grid{gap:9px}.catalog-feature{min-height:95px;padding:11px;grid-template-columns:34px 1fr;column-gap:8px}.catalog-feature>span{width:34px;height:34px;font-size:18px}.catalog-feature strong{font-size:11px}.catalog-feature small{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -42,8 +67,8 @@
     </div>
   </div>
   <div class="nav-bar"><nav class="container nav-inner">
-    <a class="all-cats" href="#categorias">☰ Todas las categorías</a>
-    <a href="#inicio">Inicio</a><a href="#categorias">Tecnología</a><a href="#categorias">Informática</a><a href="#categorias">Audio</a><a href="#categorias">Accesorios</a><a href="#productos">Novedades</a>
+    <a class="all-cats" href="#categorias">☰ Catálogo</a>
+    <a href="#inicio">Inicio</a><a href="#productos">Productos destacados</a><a href="#novedades">Novedades</a>
   </nav></div>
 </header>
 <main>
@@ -57,13 +82,36 @@
   <div class="trust-item"><div class="trust-icon">♡</div><div><strong>AFSTORE CENTRAL</strong><small>Información transparente</small></div></div>
 </section></div>
 <section class="section" id="categorias"><div class="container">
-  <div class="section-heading"><div><div class="section-label">Encuentra lo que necesitas</div><h2>Explora nuestras categorías</h2></div><p>Un mundo de posibilidades por descubrir</p></div>
-  <div class="category-grid">
-    <a class="category-card" href="#productos" data-category="Tecnología"><div class="category-icon">💻</div><div><strong>Tecnología</strong><small>Dispositivos y más</small></div></a>
-    <a class="category-card" href="#productos" data-category="Informática"><div class="category-icon">⌨️</div><div><strong>Informática</strong><small>Tu espacio digital</small></div></a>
-    <a class="category-card" href="#productos" data-category="Audio"><div class="category-icon">🎧</div><div><strong>Audio</strong><small>Escucha cada detalle</small></div></a>
-    <a class="category-card" href="#productos" data-category="Móviles"><div class="category-icon">📱</div><div><strong>Móviles</strong><small>Conectados contigo</small></div></a>
-    <a class="category-card" href="#productos" data-category="Accesorios"><div class="category-icon">⌚</div><div><strong>Accesorios</strong><small>Los pequeños detalles</small></div></a>
+  <div class="catalog-layout">
+    <aside class="catalog-sidebar" aria-label="Catálogo de categorías">
+      <div class="sidebar-title"><span>☰</span> CATÁLOGO</div>
+      <a class="sidebar-link active" href="#productos" data-category="Todos"><span>✦</span> Todo el catálogo <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Tecnología"><span>💻</span> Tecnología <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Hogar"><span>🏠</span> Hogar <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Deporte"><span>⚽</span> Deporte <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Entretenimiento"><span>🎮</span> Entretenimiento <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Moda"><span>👕</span> Moda <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Belleza"><span>✨</span> Belleza <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Informática"><span>⌨️</span> Informática <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Audio"><span>🎧</span> Audio <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Móviles"><span>📱</span> Móviles <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Accesorios"><span>⌚</span> Accesorios <span class="side-arrow">›</span></a>
+      <a class="sidebar-link" href="#productos" data-category="Otros"><span>＋</span> Otros productos <span class="side-arrow">›</span></a>
+    </aside>
+    <div class="catalog-main">
+      <div class="catalog-welcome">
+        <div class="section-label">BIENVENIDO A AFSTORE</div>
+        <h2>Todo lo que buscas, en un solo lugar.</h2>
+        <p>Explora nuestras secciones y encuentra lo que te interesa.</p>
+        <a class="btn-primary" href="#productos">Ver productos destacados <span>→</span></a>
+      </div>
+      <div class="catalog-feature-grid">
+        <a class="catalog-feature feature-tech" href="#productos" data-category="Tecnología"><span>💻</span><strong>Tecnología</strong><small>Descubre la selección</small></a>
+        <a class="catalog-feature feature-home" href="#productos" data-category="Hogar"><span>🏠</span><strong>Hogar</strong><small>Ideas para tu espacio</small></a>
+        <a class="catalog-feature feature-sport" href="#productos" data-category="Deporte"><span>⚽</span><strong>Deporte</strong><small>Muévete a tu manera</small></a>
+        <a class="catalog-feature feature-fun" href="#productos" data-category="Entretenimiento"><span>🎮</span><strong>Entretenimiento</strong><small>Tiempo para disfrutar</small></a>
+      </div>
+    </div>
   </div>
 </div></section>
 <section class="catalogue" id="productos"><div class="container">
@@ -97,7 +145,7 @@ const searchInput=document.getElementById('searchInput');
 function filterProducts(){const term=searchInput.value.trim().toLocaleLowerCase('es');let visible=0;document.querySelectorAll('.product-card').forEach(card=>{const match=(card.dataset.name+' '+card.dataset.category).toLocaleLowerCase('es').includes(term);card.hidden=!match;if(match)visible++});if(term&&visible===0)showToast('No encontramos coincidencias en esta muestra.')}
 document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterProducts();document.getElementById('productos').scrollIntoView({behavior:'smooth'})});
 searchInput.addEventListener('input',filterProducts);
-document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{searchInput.value=link.dataset.category;filterProducts()}));
+document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{const category=link.dataset.category;document.querySelectorAll('.sidebar-link').forEach(item=>item.classList.toggle('active',item.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts();}));
 </script>
 </body>
 </html>
