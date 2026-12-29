@@ -4,215 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="AFSTORE: descubre tecnología, audio, informática y accesorios.">
-<title>AFSTORE | Tu tienda online</title>
+<meta name="description" content="AFSTORE Central: tecnología, hogar, deporte y productos para tu día a día.">
+<title>AFSTORE Central | Tienda online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--purple:#6d35c5;--purple-dark:#51249d;--ink:#20202a;--muted:#777783;--line:#ececf1;--soft:#f7f6fa;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.container{width:min(1200px,calc(100% - 48px));margin:auto}
-.topline{background:#f4effb;color:#5d3990;text-align:center;padding:9px 16px;font-size:12px;font-weight:600;letter-spacing:.02em}
-.site-header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.header-main{height:82px;display:grid;grid-template-columns:190px minmax(240px,1fr) 190px;gap:28px;align-items:center}.brand{font-family:Manrope,sans-serif;font-size:27px;font-weight:800;letter-spacing:-1.7px;color:#20202a}.brand span{color:var(--purple)}.search-wrap{position:relative}.search-wrap input{width:100%;height:46px;border:1px solid #e4e2e9;border-radius:8px;background:#faf9fb;padding:0 48px 0 16px;outline:none;font-size:13px}.search-wrap input:focus{border-color:#a783dc;background:white}.search-wrap button{position:absolute;right:5px;top:5px;width:36px;height:36px;border:0;background:var(--purple);color:white;border-radius:6px;cursor:pointer}.header-actions{display:flex;justify-content:flex-end;align-items:center;gap:18px}.header-action{border:0;background:none;color:#37343e;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:7px}.header-action svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7}.cart-count{background:var(--purple);color:white;border-radius:50%;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center;margin-left:-9px;margin-top:-17px}
-.nav-bar{border-top:1px solid #f4f3f6}.nav-inner{height:45px;display:flex;align-items:center;gap:34px}.nav-inner a{font-size:12px;color:#55525d;font-weight:600}.nav-inner a:hover{color:var(--purple)}.nav-inner .all-cats{color:var(--purple);font-weight:800}
-.hero{padding:28px 0 24px}.hero-panel{min-height:390px;border-radius:14px;overflow:hidden;background:linear-gradient(100deg,#f3eef9 0%,#eee7f7 48%,#e4d8f1 100%);display:grid;grid-template-columns:1fr 1fr;position:relative}.hero-copy{padding:58px 0 52px 7%;position:relative;z-index:2;align-self:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--purple);margin-bottom:17px}.hero h1{font-family:Manrope,sans-serif;font-size:clamp(34px,4vw,53px);line-height:1.08;letter-spacing:-2.2px;margin:0 0 16px;max-width:510px;color:#24202d}.hero h1 span{color:var(--purple)}.hero-copy p{font-size:14px;line-height:1.7;color:#686171;max-width:420px;margin:0 0 25px}.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--purple);color:white;border:0;border-radius:7px;padding:13px 20px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}.btn-primary:hover{background:var(--purple-dark);transform:translateY(-1px)}.hero-visual{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center;padding:24px}.hero-visual img{width:100%;height:350px;object-fit:cover;object-position:center;border-radius:10px;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent 0%,black 20%)}.hero-chip{position:absolute;right:9%;bottom:42px;background:#fff;padding:13px 17px;border-radius:8px;box-shadow:0 8px 30px #3c24531a;font-size:11px;font-weight:700;color:#4e3c63}
-.trust-strip{border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);padding:17px 12px;margin:2px 0 42px}.trust-item{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid var(--line)}.trust-item:last-child{border:0}.trust-icon{width:36px;height:36px;border-radius:50%;background:#f3eef9;color:var(--purple);display:grid;place-items:center;font-size:17px}.trust-item strong{display:block;font-size:12px}.trust-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.section{padding:22px 0 48px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.section-heading h2{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.8px;margin:5px 0 0}.section-heading p{margin:0;color:var(--muted);font-size:12px}.section-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--purple);font-weight:800}
-.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category-card{border:1px solid var(--line);border-radius:10px;padding:19px 16px;display:flex;align-items:center;gap:13px;transition:.2s;background:white}.category-card:hover{border-color:#c8b3e4;box-shadow:0 8px 24px #35204d0c;transform:translateY(-2px)}.category-icon{width:48px;height:48px;flex:0 0 48px;border-radius:9px;background:#f5f1fa;display:grid;place-items:center;font-size:23px}.category-card strong{font-size:12px;display:block}.category-card small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
-.catalogue{background:#faf9fb;padding:42px 0 50px;margin-top:10px}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product-card{background:white;border:1px solid #eeeef2;border-radius:10px;overflow:hidden;transition:.2s}.product-card:hover{box-shadow:0 10px 30px #2b1d3c10;transform:translateY(-3px)}.product-image{height:205px;background:#f7f6f8;position:relative;display:grid;place-items:center;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:contain;padding:18px;mix-blend-mode:multiply;transition:transform .3s}.product-card:hover .product-image img{transform:scale(1.04)}.sample-tag{position:absolute;left:11px;top:11px;background:#eee7f7;color:#6332a8;border-radius:4px;padding:5px 8px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.product-info{padding:14px 15px 16px}.product-category{font-size:10px;color:#8a8491;margin-bottom:6px}.product-info h3{font-size:13px;font-weight:700;margin:0 0 13px}.product-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1f0f3;padding-top:11px}.price-placeholder{font-size:12px;color:#777;font-weight:600}.details-btn{border:1px solid #d9c9ed;background:#fff;color:var(--purple);border-radius:5px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.details-btn:hover{background:#f5effb}.catalogue-note{text-align:center;color:#817b88;font-size:11px;margin:22px 0 0}
-.promo-band{padding:45px 0}.promo-card{background:#f1ebf8;border-radius:12px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px}.promo-card h2{font-family:Manrope,sans-serif;font-size:23px;letter-spacing:-.7px;margin:0 0 7px}.promo-card p{font-size:12px;color:#71687d;margin:0}.promo-card .btn-primary{white-space:nowrap}
-.footer{background:#24212b;color:#d9d5df;padding:38px 0 22px}.footer-main{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px;padding-bottom:28px}.footer .brand{color:#fff;font-size:24px}.footer p{color:#aaa4b2;font-size:11px;line-height:1.7;max-width:290px}.footer h4{font-size:12px;margin:5px 0 13px;color:white}.footer a,.footer span{display:block;color:#b9b3c1;font-size:11px;margin:9px 0}.footer-bottom{border-top:1px solid #403b49;padding-top:17px;display:flex;justify-content:space-between;color:#9993a1;font-size:10px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#292331;color:#fff;padding:12px 18px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:40;box-shadow:0 6px 24px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.header-main{grid-template-columns:160px 1fr 130px;gap:15px}.header-actions{gap:10px}.nav-inner{gap:22px}.hero-panel{min-height:330px}.hero-copy{padding-left:6%}.hero-visual img{height:300px}.category-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.container{width:calc(100% - 30px)}.topline{font-size:10px}.header-main{height:68px;grid-template-columns:1fr auto;gap:10px}.brand{font-size:24px}.search-wrap{grid-column:1/-1;grid-row:2;margin-bottom:10px}.header-main{height:auto;padding:14px 0;}.header-actions{grid-column:2;grid-row:1}.header-action span.label-text{display:none}.nav-inner{height:42px;overflow-x:auto;gap:22px;white-space:nowrap}.nav-inner a{font-size:11px}.hero{padding-top:15px}.hero-panel{grid-template-columns:1fr}.hero-copy{padding:32px 25px 10px}.hero h1{font-size:36px;letter-spacing:-1.5px}.hero-copy p{font-size:12px}.hero-visual{min-height:210px;padding:0 16px 15px}.hero-visual img{height:205px;mask-image:linear-gradient(180deg,transparent 0%,black 18%)}.hero-chip{right:22px;bottom:20px;font-size:9px;padding:9px 11px}.trust-strip{grid-template-columns:1fr;gap:14px;padding:15px;margin-bottom:28px}.trust-item{border-right:0;justify-content:flex-start;padding-left:12px}.section{padding:15px 0 35px}.section-heading h2{font-size:21px}.section-heading p{display:none}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{padding:12px 10px;gap:9px}.category-icon{width:39px;height:39px;flex-basis:39px;font-size:19px}.category-card strong{font-size:11px}.category-card small{font-size:9px}.catalogue{padding:30px 0}.product-grid{gap:10px}.product-image{height:145px}.product-image img{padding:12px}.product-info{padding:11px}.product-info h3{font-size:11px}.promo-card{display:block;padding:24px}.promo-card h2{font-size:20px}.promo-card .btn-primary{margin-top:17px}.footer-main{grid-template-columns:1fr 1fr;gap:20px}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{display:block;line-height:2}}
-
-/* Catálogo lateral estilo marketplace */
-.catalog-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px;align-items:start}
-.catalog-sidebar{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 0;position:sticky;top:145px}
-.sidebar-title{padding:10px 18px 15px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--purple);border-bottom:1px solid #f0edf3;margin-bottom:5px}
-.sidebar-title span{font-size:15px;margin-right:8px}
-.sidebar-link{display:flex;align-items:center;gap:11px;padding:11px 17px;font-size:12px;font-weight:600;color:#514c58;transition:.15s;border-left:3px solid transparent}
-.sidebar-link>span:first-child{width:20px;text-align:center;font-size:15px}
-.sidebar-link:hover,.sidebar-link.active{background:#f7f2fc;color:var(--purple);border-left-color:var(--purple)}
-.side-arrow{margin-left:auto;color:#aaa;font-size:17px}
-.catalog-main{min-width:0}
-.catalog-welcome{background:linear-gradient(110deg,#f3eef9,#faf7fd);border-radius:11px;padding:27px 30px;margin-bottom:16px}
-.catalog-welcome h2{font-family:Manrope,sans-serif;font-size:26px;letter-spacing:-.8px;margin:8px 0}
-.catalog-welcome p{font-size:12px;color:#777080;margin:0 0 17px}
-.catalog-welcome .btn-primary{padding:10px 15px;font-size:11px}
-.catalog-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.catalog-feature{min-height:112px;border-radius:10px;padding:17px;display:grid;grid-template-columns:43px 1fr;grid-template-rows:auto auto;column-gap:12px;align-content:center;border:1px solid #efedf2;transition:.2s}
-.catalog-feature:hover{transform:translateY(-2px);box-shadow:0 7px 22px #3320440c;border-color:#d6c5e9}
-.catalog-feature>span{grid-row:1/3;align-self:center;width:43px;height:43px;border-radius:9px;background:#ffffffb8;display:grid;place-items:center;font-size:22px}
-.catalog-feature strong{font-size:13px;align-self:end}
-.catalog-feature small{font-size:10px;color:#777080;margin-top:5px}
-.feature-tech{background:#f2eef9}.feature-home{background:#f8f2ed}.feature-sport{background:#edf5f0}.feature-fun{background:#f0f1fa}
-@media(max-width:900px){.catalog-layout{grid-template-columns:210px minmax(0,1fr);gap:16px}.catalog-sidebar{top:130px}.catalog-welcome{padding:22px}.catalog-welcome h2{font-size:22px}}
-@media(max-width:600px){.catalog-layout{grid-template-columns:1fr;gap:14px}.catalog-sidebar{position:static;padding:8px 0}.sidebar-title{padding:8px 13px 10px}.catalog-sidebar{display:flex;flex-wrap:wrap;align-items:center}.sidebar-title{width:100%}.sidebar-link{padding:9px 10px;font-size:10px;flex:1 1 31%;border-left:0;border-radius:5px;gap:5px;white-space:nowrap}.sidebar-link>span:first-child{width:auto;font-size:13px}.side-arrow{display:none}.catalog-welcome{padding:20px}.catalog-welcome h2{font-size:21px}.catalog-feature-grid{gap:9px}.catalog-feature{min-height:95px;padding:11px;grid-template-columns:34px 1fr;column-gap:8px}.catalog-feature>span{width:34px;height:34px;font-size:18px}.catalog-feature strong{font-size:11px}.catalog-feature small{font-size:9px}}
-
-
-/* Refinamiento visual: identidad comercial sobria y jerarquía clara */
-:root{--purple:#6540a5;--purple-dark:#4e2e87;--ink:#25232a;--muted:#77737d;--line:#e9e7ec;--soft:#f7f6f8}
-body{font-family:'DM Sans',sans-serif;color:#29272e}
-.topline{background:#29252f;color:#e9e5ed;padding:8px 16px;font-size:10px;letter-spacing:.11em;text-transform:uppercase}
-.topline span{color:#aa91cf;padding:0 7px}
-.header-main{height:76px;grid-template-columns:180px minmax(260px,1fr) 180px}
-.brand{font-size:25px;letter-spacing:-1.3px}
-.search-wrap input{height:43px;background:#fafafa;border-radius:4px;border-color:#e6e3e9;font-size:12px}
-.search-wrap button{width:33px;height:33px;top:5px;right:5px;border-radius:3px}
-.header-action{font-size:11px;color:#49454f}
-.nav-bar{border-top:1px solid #f1eff3}
-.nav-inner{height:42px;gap:28px}
-.nav-inner a{font-size:11px}
-.nav-inner .all-cats{padding-right:20px;border-right:1px solid #e8e5eb}
-.hero{padding:22px 0 18px}
-.hero-panel{min-height:315px;border-radius:3px;background:#f2f0f4;grid-template-columns:1.04fr .96fr}
-.hero-copy{padding:42px 0 42px 7%}
-.eyebrow,.section-label{font-size:9px;letter-spacing:.16em;color:#68479a}
-.hero h1{font-size:clamp(31px,3.3vw,43px);line-height:1.12;letter-spacing:-1.7px;font-weight:700;max-width:460px}
-.hero h1 span{color:#68479a}
-.hero-copy p{font-size:12px;line-height:1.8;color:#6d6873;max-width:380px}
-.btn-primary{border-radius:3px;padding:12px 17px;font-size:10px;letter-spacing:.03em;text-transform:uppercase;font-weight:700}
-.hero-visual{min-height:300px;padding:18px}
-.hero-visual img{height:280px;border-radius:2px;mask-image:linear-gradient(90deg,transparent 0%,black 15%)}
-.hero-chip{right:7%;bottom:28px;border-radius:2px;padding:10px 13px;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
-.trust-strip{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:13px 0;margin:0 0 30px}
-.trust-item{gap:10px}
-.trust-icon{width:28px;height:28px;border-radius:2px;background:#f2eff6;color:#6b4a9b;font-size:9px;font-weight:700}
-.trust-item strong{font-size:10px;letter-spacing:.01em}
-.trust-item small{font-size:9px;color:#89848e}
-.section{padding:14px 0 36px}
-.catalog-layout{grid-template-columns:220px minmax(0,1fr);gap:30px}
-.catalog-sidebar{border:1px solid #e9e6ed;border-radius:3px;padding:8px 0;top:132px}
-.sidebar-title{padding:12px 16px 13px;color:#39343f;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #eeeaf1}
-.sidebar-link{padding:10px 16px;font-size:11px;font-weight:500;color:#5a5660;border-left:2px solid transparent}
-.sidebar-link:hover,.sidebar-link.active{background:#f7f5f9;color:#6540a5;border-left-color:#6540a5}
-.side-arrow{font-size:14px;color:#b1acb6}
-.catalog-welcome{background:#f4f2f6;border-radius:3px;padding:27px 28px;margin-bottom:0}
-.catalog-welcome h2{font-size:22px;letter-spacing:-.7px;font-weight:700;margin:7px 0}
-.catalog-welcome p{font-size:11px;color:#77717d;margin:0 0 16px}
-.catalog-intro-note{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 2px;border-bottom:1px solid #eae7ed;color:#77717d;font-size:10px}
-.catalog-intro-note span:first-child{font-size:9px;font-weight:800;letter-spacing:.13em;color:#6540a5}
-.catalogue{background:#faf9fb;padding:34px 0 42px;margin-top:8px}
-.section-heading{margin-bottom:17px}
-.section-heading h2{font-size:22px;letter-spacing:-.6px}
-.section-heading p{font-size:10px}
-.product-grid{gap:13px}
-.product-card{border:1px solid #eae8ed;border-radius:3px;box-shadow:none}
-.product-card:hover{box-shadow:0 5px 18px #241a3210;transform:translateY(-2px)}
-.product-image{height:190px;background:#f5f4f6}
-.product-image img{padding:22px}
-.sample-tag{left:10px;top:10px;background:#fff;color:#6a4b95;border:1px solid #e8e0f0;border-radius:2px;padding:5px 7px;font-size:8px;letter-spacing:.08em}
+:root{--purple:#6841a5;--purple-dark:#513080;--ink:#24232a;--muted:#77747e;--line:#eae8ed;--surface:#f7f6f8;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font-family:"DM Sans",sans-serif}
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.container{width:min(1240px,calc(100% - 48px));margin:auto}
+.announcement{height:32px;background:#28242e;color:#eeeaf3;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.08em}
+.announcement b{color:#c3a9e7;font-weight:700;margin:0 6px}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-main{height:78px;display:grid;grid-template-columns:190px minmax(240px,1fr) 190px;gap:34px;align-items:center}
+.logo{font:800 27px Manrope,sans-serif;letter-spacing:-1.6px}
+.logo span{color:var(--purple)}
+.search{height:44px;display:flex;border:1px solid #e4e1e8;border-radius:5px;background:#faf9fb;overflow:hidden}
+.search:focus-within{border-color:#b69bd8;background:#fff}
+.search input{border:0;outline:0;background:transparent;min-width:0;flex:1;padding:0 15px;font-size:12px}
+.search button{width:46px;border:0;background:var(--purple);color:white;font-size:20px}
+.actions{display:flex;justify-content:flex-end;gap:22px}
+.action{display:flex;align-items:center;gap:7px;border:0;background:none;color:#514d57;font-size:11px;padding:5px}
+.action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.nav{border-top:1px solid #f1eff3}
+.nav-inner{height:43px;display:flex;align-items:center;gap:30px}
+.nav a{font-size:11px;color:#625e68;font-weight:600}
+.nav a:first-child{color:var(--purple)}
+.nav a:hover{color:var(--purple)}
+.hero-area{padding:25px 0 30px}
+.hero-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}
+.category-menu{border:1px solid var(--line);border-radius:5px;background:#fff;overflow:hidden}
+.menu-heading{height:48px;display:flex;align-items:center;padding:0 17px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.12em}
+.menu-heading span{color:var(--purple);margin-right:9px;font-size:16px}
+.category-list{padding:6px 0}
+.category-link{height:39px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#55515c;border-left:3px solid transparent;transition:.15s}
+.category-link:hover,.category-link.active{background:#f7f3fb;color:var(--purple);border-left-color:var(--purple)}
+.category-link small{font-size:16px;color:#aaa5b0}
+.hero{min-height:360px;display:grid;grid-template-columns:1fr .95fr;overflow:hidden;border-radius:5px;background:#f1edf6}
+.hero-copy{align-self:center;padding:45px 10px 45px 8%}
+.kicker{font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--purple);text-transform:uppercase}
+.hero h1{font:700 clamp(32px,3.7vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-1.8px;margin:15px 0 13px;max-width:470px}
+.hero h1 em{font-style:normal;color:var(--purple)}
+.hero p{font-size:12px;line-height:1.8;color:#706b78;max-width:370px;margin:0 0 23px}
+.primary{display:inline-flex;align-items:center;gap:16px;background:var(--purple);color:#fff;border:0;border-radius:3px;padding:13px 17px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.primary:hover{background:var(--purple-dark)}
+.hero-photo{min-height:360px;position:relative;display:flex;align-items:center;justify-content:center;padding:20px}
+.hero-photo img{width:100%;height:320px;object-fit:cover;border-radius:3px;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent 0%,#000 16%)}
+.photo-label{position:absolute;right:7%;bottom:27px;background:#fff;padding:10px 13px;font-size:9px;letter-spacing:.08em;font-weight:800;color:#55456a}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px;padding:15px 0}
+.benefit{display:flex;align-items:center;justify-content:center;gap:11px;border-right:1px solid var(--line)}
+.benefit:last-child{border:0}
+.benefit-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f2edf8;color:var(--purple);font-size:10px;font-weight:800}
+.benefit strong{display:block;font-size:10px}
+.benefit small{display:block;color:#89848f;font-size:9px;margin-top:3px}
+.section{padding:25px 0 38px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:17px}
+.section-head h2{font:700 23px Manrope,sans-serif;letter-spacing:-.7px;margin:6px 0 0}
+.section-head p{font-size:10px;color:var(--muted);margin:0}
+.section-kicker{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:800}
+.category-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category-card{border:1px solid var(--line);border-radius:4px;padding:17px 14px;min-height:94px;display:flex;align-items:center;gap:12px;transition:.2s}
+.category-card:hover{border-color:#cdbbe1;transform:translateY(-2px);box-shadow:0 7px 20px #2b1d3c0c}
+.category-symbol{width:38px;height:38px;flex:0 0 38px;background:#f4f0f8;color:var(--purple);display:grid;place-items:center;border-radius:4px;font:700 12px Manrope,sans-serif}
+.category-card strong{display:block;font-size:11px}
+.category-card small{display:block;margin-top:4px;font-size:9px;color:#8b8690}
+.products-section{background:#faf9fb;padding:38px 0 44px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:#fff;border:1px solid #eae8ed;border-radius:4px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px #2b1d3c10}
+.product-image{height:205px;background:#f4f3f5;position:relative;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:contain;padding:22px;mix-blend-mode:multiply}
+.sample{position:absolute;top:11px;left:11px;background:#fff;border:1px solid #e8e1ef;color:#694b96;padding:5px 7px;font-size:8px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .product-info{padding:13px}
-.product-category{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#89838f}
-.product-info h3{font-size:12px;font-weight:600;margin:0 0 12px}
-.price-placeholder{font-size:10px;color:#817b86}
-.details-btn{border-radius:2px;padding:7px 9px;font-size:9px;text-transform:uppercase;letter-spacing:.04em}
-.promo-band{padding:35px 0}
-.promo-card{background:#f2f0f4;border-radius:3px;padding:26px 30px}
-.promo-card h2{font-size:20px}
-.promo-card p{font-size:11px}
-.footer{background:#26232b;padding:34px 0 20px}
-.footer-main{gap:30px}
-.footer .brand{font-size:22px}
-.footer h4{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.footer p,.footer a,.footer span{font-size:10px}
-.footer-bottom{font-size:9px}
-.toast{border-radius:3px;font-size:11px}
-@media(max-width:900px){.catalog-layout{grid-template-columns:195px minmax(0,1fr);gap:18px}.hero-panel{min-height:285px}.hero-visual img{height:250px}}
-@media(max-width:600px){.header-main{padding:12px 0}.brand{font-size:22px}.nav-inner{gap:17px}.hero-panel{grid-template-columns:1fr}.hero-copy{padding:28px 22px 8px}.hero h1{font-size:32px}.hero-visual{min-height:190px}.hero-visual img{height:185px}.hero-chip{font-size:8px}.trust-strip{gap:11px;padding:12px 0}.trust-item{padding-left:4px}.catalog-layout{grid-template-columns:1fr;gap:12px}.catalog-sidebar{display:block;position:static;padding:7px 0}.sidebar-title{padding:9px 13px}.sidebar-link{display:inline-flex;width:49%;padding:9px 12px;font-size:10px;border:0;border-radius:0}.side-arrow{display:none}.catalog-welcome{padding:20px}.catalog-welcome h2{font-size:20px}.catalog-intro-note{font-size:9px}.product-image{height:140px}.product-info{padding:10px}.product-info h3{font-size:10px}.sample-tag{font-size:7px}.promo-card{padding:22px}.footer-main{grid-template-columns:1fr 1fr}}
-
+.product-type{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#89838f}
+.product h3{font-size:12px;font-weight:600;margin:6px 0 13px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0eef2;padding-top:10px}
+.placeholder{font-size:10px;color:#89838f}
+.outline{border:1px solid #d9cbe8;background:#fff;color:var(--purple);border-radius:3px;padding:7px 9px;font-size:9px;font-weight:800;text-transform:uppercase}
+.outline:hover{background:#f7f3fb}
+.note{text-align:center;color:#8a8590;font-size:10px;line-height:1.6;margin:20px auto 0;max-width:800px}
+.callout{padding:35px 0}
+.callout-inner{background:#f1edf6;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.callout h2{font:700 20px Manrope,sans-serif;margin:0 0 6px}
+.callout p{font-size:11px;color:#77717f;margin:0}
+.footer{background:#28252d;color:#d9d5df;padding:36px 0 19px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:27px}
+.footer .logo{color:white;font-size:23px}
+.footer p{max-width:300px;color:#aaa4b2;font-size:10px;line-height:1.8}
+.footer h3{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:white;margin:4px 0 13px}
+.footer a,.footer span{display:block;color:#b9b3c1;font-size:10px;margin:9px 0}
+.footer-bottom{border-top:1px solid #403c46;padding-top:15px;display:flex;justify-content:space-between;color:#99939f;font-size:9px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#29252f;color:#fff;padding:12px 17px;border-radius:4px;font-size:11px;z-index:50;transition:.2s;box-shadow:0 5px 20px #0002}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(max-width:950px){.header-main{grid-template-columns:155px minmax(180px,1fr) 150px;gap:18px}.hero-layout{grid-template-columns:200px minmax(0,1fr);gap:15px}.hero{min-height:320px}.hero-photo{min-height:320px}.hero-photo img{height:280px}.category-cards{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.container{width:calc(100% - 28px)}.announcement{font-size:8px}.header-main{height:auto;padding:12px 0;grid-template-columns:1fr auto;gap:11px}.logo{font-size:23px}.search{grid-column:1/-1;grid-row:2;height:40px}.actions{grid-column:2;grid-row:1;gap:9px}.action{font-size:0;gap:0}.action svg{width:19px;height:19px}.nav-inner{height:39px;overflow-x:auto;gap:20px;white-space:nowrap}.nav a{font-size:10px}.hero-area{padding:15px 0 20px}.hero-layout{grid-template-columns:1fr;gap:12px}.category-menu{border-radius:4px}.menu-heading{height:39px}.category-list{display:grid;grid-template-columns:repeat(3,1fr);padding:4px}.category-link{height:33px;padding:0 7px;font-size:9px;border:0;justify-content:flex-start;gap:4px}.category-link small{display:none}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:27px 22px 4px}.hero h1{font-size:33px;margin:11px 0}.hero p{font-size:11px;margin-bottom:17px}.hero-photo{min-height:185px;padding:0 12px 13px}.hero-photo img{height:180px;mask-image:linear-gradient(180deg,transparent 0%,#000 18%)}.photo-label{right:18px;bottom:20px;font-size:8px}.benefits{grid-template-columns:1fr;gap:12px;padding:13px 0;margin-top:15px}.benefit{border:0;justify-content:flex-start;padding-left:13px}.section{padding:17px 0 27px}.section-head h2{font-size:20px}.section-head p{display:none}.category-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-card{min-height:75px;padding:10px;gap:8px}.category-symbol{width:32px;height:32px;flex-basis:32px;font-size:10px}.category-card strong{font-size:10px}.category-card small{font-size:8px}.products-section{padding:27px 0 32px}.products{gap:9px}.product-image{height:140px}.product-image img{padding:12px}.product-info{padding:9px}.product h3{font-size:10px}.product-type{font-size:8px}.placeholder{font-size:8px}.outline{font-size:8px;padding:6px}.sample{font-size:7px;top:7px;left:7px}.callout-inner{display:block;padding:21px}.callout h2{font-size:18px}.callout .primary{margin-top:15px}.footer-grid{grid-template-columns:1fr 1fr;gap:20px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{display:block;line-height:2}}
 </style>
 </head>
 <body>
-<div class="topline">AFSTORE CENTRAL <span>—</span> Catálogo en preparación</div>
-<header class="site-header">
+<div class="announcement">AFSTORE CENTRAL <b>·</b> NUESTRA TIENDA ESTÁ EN PREPARACIÓN</div>
+<header class="header">
   <div class="container header-main">
-    <a class="brand" href="#inicio" aria-label="AFSTORE inicio">AF<span>STORE</span></a>
-    <form class="search-wrap" id="searchForm" role="search">
-      <input id="searchInput" type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar productos">
+    <a class="logo" href="#inicio" aria-label="AFSTORE inicio">AF<span>STORE</span></a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Busca productos o categorías..." aria-label="Buscar productos">
       <button type="submit" aria-label="Buscar">⌕</button>
     </form>
-    <div class="header-actions">
-      <button class="header-action" id="accountBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg><span class="label-text">Mi cuenta</span></button>
-      <button class="header-action" id="cartBtn" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="label-text">Carrito</span><span class="cart-count" id="cartCount">0</span></button>
+    <div class="actions">
+      <button class="action" id="accountBtn" type="button" aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg><span>Mi cuenta</span></button>
+      <button class="action" id="cartBtn" type="button" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Carrito</span></button>
     </div>
   </div>
-  <div class="nav-bar"><nav class="container nav-inner">
-    <a class="all-cats" href="#categorias">☰ Catálogo</a>
-    <a href="#inicio">Inicio</a><a href="#productos">Productos destacados</a><a href="#productos">Novedades</a>
-  </nav></div>
+  <nav class="nav"><div class="container nav-inner"><a href="#categorias">Catálogo</a><a href="#inicio">Inicio</a><a href="#categorias-destacadas">Categorías</a><a href="#productos">Productos destacados</a></div></nav>
 </header>
 <main>
-<section class="hero" id="inicio"><div class="container"><div class="hero-panel">
-  <div class="hero-copy"><div class="eyebrow">TIENDA ONLINE · AFSTORE</div><h1>Todo lo que necesitas. <span>En un solo lugar.</span></h1><p>Una selección de productos para tecnología, hogar, deporte y mucho más. Descubre el catálogo AFSTORE.</p><a class="btn-primary" href="#productos">Explorar catálogo <span>→</span></a></div>
-  <div class="hero-visual"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1100&q=85" alt="Selección de dispositivos tecnológicos sobre una mesa"><div class="hero-chip">CATÁLOGO AFSTORE</div></div>
-</div></div></section>
-<div class="container"><section class="trust-strip" aria-label="Información de la tienda">
-  <div class="trust-item"><div class="trust-icon">01</div><div><strong>Catálogo en preparación</strong><small>Estamos seleccionando productos</small></div></div>
-  <div class="trust-item"><div class="trust-icon">02</div><div><strong>Descubre con facilidad</strong><small>Una experiencia sencilla y clara</small></div></div>
-  <div class="trust-item"><div class="trust-icon">03</div><div><strong>AFSTORE CENTRAL</strong><small>Información transparente</small></div></div>
-</section></div>
-<section class="section" id="categorias"><div class="container">
-  <div class="catalog-layout">
-    <aside class="catalog-sidebar" aria-label="Catálogo de categorías">
-      <div class="sidebar-title">CATEGORÍAS</div>
-      <a class="sidebar-link active" href="#productos" data-category="Todos">Todo el catálogo <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Tecnología">Tecnología <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Hogar">Hogar <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Deporte">Deporte <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Entretenimiento">Entretenimiento <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Moda">Moda <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Belleza">Belleza <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Informática">Informática <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Audio">Audio <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Móviles">Móviles <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Accesorios">Accesorios <span class="side-arrow">›</span></a>
-      <a class="sidebar-link" href="#productos" data-category="Otros">Otros productos <span class="side-arrow">›</span></a>
-    </aside>
-    <div class="catalog-main">
-      <div class="catalog-welcome">
-        <div class="section-label">CATÁLOGO GENERAL</div>
-        <h2>Explora nuestras categorías.</h2>
-        <p>Selecciona una categoría en el menú para consultar sus productos.</p>
-        <a class="btn-primary" href="#productos">Ver productos destacados <span>→</span></a>
-      </div>
-      <div class="catalog-intro-note"><span>CATÁLOGO AFSTORE</span><span>Explora las categorías desde el menú lateral</span></div>
+<section class="hero-area" id="inicio"><div class="container hero-layout">
+  <aside class="category-menu" id="categorias" aria-label="Categorías">
+    <div class="menu-heading"><span>☰</span> EXPLORAR CATEGORÍAS</div>
+    <div class="category-list">
+      <a class="category-link active" href="#productos" data-category="Todos">Todo el catálogo <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Tecnología">Tecnología <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Hogar">Hogar <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Deporte">Deporte <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Entretenimiento">Entretenimiento <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Moda">Moda <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Belleza">Belleza <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Informática">Informática <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Audio">Audio <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Móviles">Móviles <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Accesorios">Accesorios <small>›</small></a>
+      <a class="category-link" href="#productos" data-category="Otros">Otros productos <small>›</small></a>
     </div>
+  </aside>
+  <div class="hero">
+    <div class="hero-copy"><div class="kicker">BIENVENIDO A AFSTORE</div><h1>Descubre algo <em>nuevo.</em></h1><p>Tecnología, hogar, deporte y mucho más. Estamos preparando una selección de productos pensada para tu día a día.</p><a class="primary" href="#productos">Explorar tienda <span>→</span></a></div>
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1100&q=85" alt="Selección de dispositivos tecnológicos"><div class="photo-label">AFSTORE CENTRAL</div></div>
+  </div>
+</div>
+<div class="container"><div class="benefits">
+  <div class="benefit"><div class="benefit-mark">01</div><div><strong>Catálogo en preparación</strong><small>Estamos seleccionando productos</small></div></div>
+  <div class="benefit"><div class="benefit-mark">02</div><div><strong>Explora fácilmente</strong><small>Categorías claras y organizadas</small></div></div>
+  <div class="benefit"><div class="benefit-mark">03</div><div><strong>AFSTORE CENTRAL</strong><small>Información clara y transparente</small></div></div>
+</div></div></section>
+<section class="section" id="categorias-destacadas"><div class="container">
+  <div class="section-head"><div><div class="section-kicker">ENCUENTRA LO QUE BUSCAS</div><h2>Explora por categoría</h2></div><p>Elige una sección para ver sus productos</p></div>
+  <div class="category-cards">
+    <a class="category-card" href="#productos" data-pick="Tecnología"><span class="category-symbol">TEC</span><span><strong>Tecnología</strong><small>Dispositivos y gadgets</small></span></a>
+    <a class="category-card" href="#productos" data-pick="Hogar"><span class="category-symbol">HOG</span><span><strong>Hogar</strong><small>Para cada espacio</small></span></a>
+    <a class="category-card" href="#productos" data-pick="Deporte"><span class="category-symbol">DEP</span><span><strong>Deporte</strong><small>Actividad y tiempo libre</small></span></a>
+    <a class="category-card" href="#productos" data-pick="Audio"><span class="category-symbol">AUD</span><span><strong>Audio</strong><small>Sonido para tu día</small></span></a>
+    <a class="category-card" href="#productos" data-pick="Informática"><span class="category-symbol">INF</span><span><strong>Informática</strong><small>Accesorios y equipos</small></span></a>
   </div>
 </div></section>
-<section class="catalogue" id="productos"><div class="container">
-  <div class="section-heading"><div><div class="section-label">VISTA PREVIA</div><h2>Productos destacados</h2></div><p>Próximamente, nuestro catálogo real</p></div>
-  <div class="product-grid" id="productGrid">
-    <article class="product-card" data-name="Auriculares inalámbricos" data-category="Audio"><div class="product-image"><span class="sample-tag">Producto de muestra</span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Auriculares"></div><div class="product-info"><div class="product-category">Audio</div><h3>Auriculares inalámbricos</h3><div class="product-bottom"><span class="price-placeholder">Precio próximamente</span><button class="details-btn" type="button" data-demo>Ver detalles</button></div></div></article>
-    <article class="product-card" data-name="Reloj inteligente" data-category="Accesorios"><div class="product-image"><span class="sample-tag">Producto de muestra</span><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Reloj"></div><div class="product-info"><div class="product-category">Accesorios</div><h3>Reloj inteligente</h3><div class="product-bottom"><span class="price-placeholder">Precio próximamente</span><button class="details-btn" type="button" data-demo>Ver detalles</button></div></div></article>
-    <article class="product-card" data-name="Teclado para ordenador" data-category="Informática"><div class="product-image"><span class="sample-tag">Producto de muestra</span><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Teclado de ordenador"></div><div class="product-info"><div class="product-category">Informática</div><h3>Teclado para ordenador</h3><div class="product-bottom"><span class="price-placeholder">Precio próximamente</span><button class="details-btn" type="button" data-demo>Ver detalles</button></div></div></article>
-    <article class="product-card" data-name="Altavoz portátil" data-category="Audio"><div class="product-image"><span class="sample-tag">Producto de muestra</span><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Altavoz portátil"></div><div class="product-info"><div class="product-category">Audio</div><h3>Altavoz portátil</h3><div class="product-bottom"><span class="price-placeholder">Precio próximamente</span><button class="details-btn" type="button" data-demo>Ver detalles</button></div></div></article>
+<section class="products-section" id="productos"><div class="container">
+  <div class="section-head"><div><div class="section-kicker">UNA PRIMERA VISTA</div><h2>Productos destacados</h2></div><p>Ejemplos visuales · no disponibles para compra</p></div>
+  <div class="products" id="productGrid">
+    <article class="product" data-name="Auriculares inalámbricos" data-category="Audio"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Auriculares de ejemplo"></div><div class="product-info"><div class="product-type">Audio</div><h3>Auriculares inalámbricos</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
+    <article class="product" data-name="Reloj inteligente" data-category="Accesorios"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Reloj de ejemplo"></div><div class="product-info"><div class="product-type">Accesorios</div><h3>Reloj inteligente</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
+    <article class="product" data-name="Teclado para ordenador" data-category="Informática"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Teclado de ejemplo"></div><div class="product-info"><div class="product-type">Informática</div><h3>Teclado para ordenador</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
+    <article class="product" data-name="Altavoz portátil" data-category="Audio"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Altavoz de ejemplo"></div><div class="product-info"><div class="product-type">Audio</div><h3>Altavoz portátil</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
   </div>
-  <p class="catalogue-note">Las imágenes y nombres son ejemplos visuales. Los productos, precios, stock, envíos y pagos se añadirán cuando el catálogo esté preparado.</p>
+  <p class="note">Estas tarjetas son únicamente una muestra del diseño. Todavía no hay productos reales, precios, existencias, envíos ni pagos configurados.</p>
 </div></section>
-<section class="promo-band"><div class="container"><div class="promo-card"><div><div class="section-label">AFSTORE CENTRAL</div><h2>Estamos preparando algo para ti.</h2><p>Muy pronto podrás descubrir todo nuestro catálogo.</p></div><a class="btn-primary" href="#inicio">Volver al inicio ↑</a></div></div></section>
+<section class="callout"><div class="container"><div class="callout-inner"><div><div class="section-kicker">AFSTORE CENTRAL</div><h2>Estamos preparando nuestra tienda.</h2><p>Pronto iremos incorporando el catálogo real y toda la información de compra.</p></div><a class="primary" href="#inicio">Volver arriba ↑</a></div></div></section>
 </main>
 <footer class="footer"><div class="container">
-  <div class="footer-main">
-    <div><a class="brand" href="#inicio">AF<span>STORE</span></a><p>Una nueva forma de descubrir tecnología, accesorios y productos para tu día a día.</p></div>
-    <div><h4>Explora</h4><a href="#categorias">Categorías</a><a href="#productos">Productos destacados</a><a href="#inicio">Inicio</a></div>
-    <div><h4>Información</h4><span>Información de la tienda próximamente</span><span>Atención al cliente próximamente</span></div>
+  <div class="footer-grid">
+    <div><a class="logo" href="#inicio">AF<span>STORE</span></a><p>Una tienda online en preparación. Muy pronto encontrarás aquí nuestra selección de productos.</p></div>
+    <div><h3>Explora</h3><a href="#categorias">Categorías</a><a href="#categorias-destacadas">Secciones destacadas</a><a href="#productos">Productos</a></div>
+    <div><h3>AFSTORE</h3><span>Información próximamente</span><span>Atención al cliente próximamente</span></div>
   </div>
-  <div class="footer-bottom"><span>© 2026 AFSTORE. Todos los derechos reservados.</span><span>Vista previa de la tienda · AFSTORE CENTRAL</span></div>
+  <div class="footer-bottom"><span>© 2026 AFSTORE CENTRAL</span><span>Vista previa de la tienda</span></div>
 </div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite">Esta función estará disponible cuando configuremos la tienda.</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const toast=document.getElementById('toast');let toastTimer;
-function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
-document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>showToast('Estamos preparando el catálogo real de AFSTORE.')));
-document.getElementById('accountBtn').addEventListener('click',()=>showToast('El acceso de clientes estará disponible más adelante.'));
-document.getElementById('cartBtn').addEventListener('click',()=>showToast('El carrito se activará cuando estén configurados los productos.'));
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.')));
+document.getElementById('accountBtn').addEventListener('click',()=>notify('El acceso de clientes todavía no está configurado.'));
+document.getElementById('cartBtn').addEventListener('click',()=>notify('El carrito se activará cuando estén listos los productos.'));
 const searchInput=document.getElementById('searchInput');
-function filterProducts(){const term=searchInput.value.trim().toLocaleLowerCase('es');let visible=0;document.querySelectorAll('.product-card').forEach(card=>{const match=(card.dataset.name+' '+card.dataset.category).toLocaleLowerCase('es').includes(term);card.hidden=!match;if(match)visible++});if(term&&visible===0)showToast('No encontramos coincidencias en esta muestra.')}
+function filterProducts(){const term=searchInput.value.trim().toLocaleLowerCase('es');let count=0;document.querySelectorAll('.product').forEach(card=>{const match=(card.dataset.name+' '+card.dataset.category).toLocaleLowerCase('es').includes(term);card.hidden=!match;if(match)count++});if(term&&count===0)notify('No hay coincidencias en esta vista previa.')}
 document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterProducts();document.getElementById('productos').scrollIntoView({behavior:'smooth'})});
 searchInput.addEventListener('input',filterProducts);
-document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{const category=link.dataset.category;document.querySelectorAll('.sidebar-link').forEach(item=>item.classList.toggle('active',item.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts();}));
+function chooseCategory(category){document.querySelectorAll('.category-link').forEach(link=>link.classList.toggle('active',link.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts()}
+document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>chooseCategory(link.dataset.category)));
+document.querySelectorAll('[data-pick]').forEach(link=>link.addEventListener('click',()=>chooseCategory(link.dataset.pick)));
 </script>
 </body>
 </html>
