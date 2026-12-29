@@ -199,6 +199,35 @@ body.drawer-open{overflow:hidden}
  .callout-inner{padding:22px}
 }
 
+
+/* Favoritos y atención al cliente */
+.product-image{position:relative}
+.favorite-heart{position:absolute;z-index:3;top:12px;right:12px;width:36px;height:36px;border:1px solid #e8e4eb;border-radius:50%;background:#fff;color:#6c6672;display:grid;place-items:center;font-size:21px;line-height:1;box-shadow:0 2px 8px #21132a0d;transition:.18s}
+.favorite-heart:hover{color:#6841a5;border-color:#cdbbe1;transform:scale(1.06)}
+.favorite-heart.is-favorite{color:#6841a5;background:#f4eff9;border-color:#d9c9e9}
+.favorite-heart.is-favorite span{transform:scale(1.08)}
+.page-view{min-height:60vh;padding:48px 0 64px;background:#faf9fb}
+.page-view .container{max-width:1000px}
+.page-title{font:700 32px Manrope,sans-serif;letter-spacing:-1px;margin:7px 0 8px}
+.page-intro{font-size:12px;color:#77717f;line-height:1.7;margin:0 0 26px}
+.favorite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.empty-state{background:#fff;border:1px solid var(--line);border-radius:6px;padding:55px 20px;text-align:center}
+.empty-heart{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;background:#f2edf8;color:var(--purple);font-size:28px}
+.empty-state h3{font:700 18px Manrope,sans-serif;margin:0 0 8px}
+.empty-state p{font-size:11px;color:#817b87;margin:0 auto 18px;max-width:350px;line-height:1.7}
+.support-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px;max-width:720px}
+.support-card form{display:grid;gap:17px}
+.support-field{display:grid;gap:7px}
+.support-field label{font-size:11px;font-weight:700;color:#4e4954}
+.support-field input,.support-field textarea{width:100%;border:1px solid #e5e1e9;border-radius:4px;background:#fff;padding:13px 14px;font:12px "DM Sans",sans-serif;color:var(--ink);outline:none;transition:border-color .15s}
+.support-field input:focus,.support-field textarea:focus{border-color:#a98bc9;box-shadow:0 0 0 3px #6841a510}
+.support-field textarea{min-height:150px;resize:vertical;line-height:1.6}
+.support-submit{justify-self:start}
+.support-note{font-size:10px;color:#8b8591;line-height:1.6;margin:0}
+.page-back{display:inline-flex;align-items:center;gap:8px;color:var(--purple);font-size:11px;font-weight:700;margin-bottom:22px}
+@media(max-width:700px){.favorite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-view{padding:30px 0 45px}.page-title{font-size:27px}.support-card{padding:19px}.favorite-heart{width:33px;height:33px;top:8px;right:8px}}
+@media(max-width:420px){.favorite-grid{grid-template-columns:1fr 1fr}.favorite-grid .product-image{height:135px}}
+
 </style>
 </head>
 <body>
@@ -243,12 +272,13 @@ body.drawer-open{overflow:hidden}
   <div class="drawer-caption">NAVEGACIÓN</div>
   <nav class="right-menu-list">
     <a class="right-menu-link" href="#inicio" data-right-home><span class="right-menu-icon">⌂</span><span>Inicio</span><small>›</small></a>
-    <a class="right-menu-link" href="#favoritos" data-coming="Tus favoritos"><span class="right-menu-icon">♡</span><span>Tus favoritos</span><small>›</small></a>
-    <a class="right-menu-link" href="#atencion" data-coming="Atención al cliente"><span class="right-menu-icon">?</span><span>Atención al cliente</span><small>›</small></a>
+    <a class="right-menu-link" href="#favoritos" data-view-target="favoritos"><span class="right-menu-icon">♡</span><span>Tus favoritos</span><small>›</small></a>
+    <a class="right-menu-link" href="#atencion" data-view-target="atencion"><span class="right-menu-icon">?</span><span>Atención al cliente</span><small>›</small></a>
   </nav>
   <div class="drawer-foot">Tus accesos principales de AFSTORE.</div>
 </aside>
 <main>
+<div id="homeContent">
 <section class="hero-area" id="inicio"><div class="container hero-layout">
   <div class="hero">
     <div class="hero-copy"><div class="kicker">BIENVENIDO A AFSTORE</div><h1>Descubre algo <em>nuevo.</em></h1><p>Tecnología, hogar, deporte y mucho más. Estamos preparando una selección de productos pensada para tu día a día.</p><a class="primary" href="#productos">Explorar tienda <span>→</span></a></div>
@@ -281,6 +311,34 @@ body.drawer-open{overflow:hidden}
   <p class="note">Estas tarjetas son únicamente una muestra del diseño. Todavía no hay productos reales, precios, existencias, envíos ni pagos configurados.</p>
 </div></section>
 <section class="callout"><div class="container"><div class="callout-inner"><div><div class="section-kicker">AFSTORE CENTRAL</div><h2>Estamos preparando nuestra tienda.</h2><p>Pronto iremos incorporando el catálogo real y toda la información de compra.</p></div><a class="primary" href="#inicio">Volver arriba ↑</a></div></div></section>
+</div>
+<section class="page-view" id="favoritesView" hidden>
+  <div class="container">
+    <a class="page-back" href="#inicio" data-go-home>← Volver a la tienda</a>
+    <div class="section-kicker">TU SELECCIÓN PERSONAL</div>
+    <h1 class="page-title">Tus favoritos</h1>
+    <p class="page-intro">Aquí encontrarás los productos que hayas guardado con el corazón.</p>
+    <div class="empty-state" id="favoritesEmpty"><div class="empty-heart">♡</div><h3>Aún no tienes favoritos</h3><p>Cuando encuentres algo que te guste, pulsa el corazón del producto y aparecerá aquí.</p><a class="primary" href="#inicio" data-go-home>Explorar productos <span>→</span></a></div>
+    <div class="favorite-grid" id="favoriteGrid"></div>
+  </div>
+</section>
+<section class="page-view" id="supportView" hidden>
+  <div class="container">
+    <a class="page-back" href="#inicio" data-go-home>← Volver a la tienda</a>
+    <div class="section-kicker">ESTAMOS PARA AYUDARTE</div>
+    <h1 class="page-title">¿En qué podemos ayudarte?</h1>
+    <p class="page-intro">Cuéntanos qué necesitas y déjanos tus datos para poder identificar tu consulta.</p>
+    <div class="support-card">
+      <form id="supportForm">
+        <div class="support-field"><label for="supportName">Tu nombre</label><input id="supportName" name="name" type="text" autocomplete="name" placeholder="Escribe tu nombre" required maxlength="100"></div>
+        <div class="support-field"><label for="supportEmail">Tu correo electrónico</label><input id="supportEmail" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required maxlength="160"></div>
+        <div class="support-field"><label for="supportMessage">Mensaje</label><textarea id="supportMessage" name="message" placeholder="Cuéntanos cómo podemos ayudarte..." required maxlength="3000"></textarea></div>
+        <button class="primary support-submit" type="submit">Enviar consulta <span>→</span></button>
+        <p class="support-note">Este formulario es una vista previa. El envío de consultas se activará cuando conectemos el sistema de atención al cliente.</p>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="footer"><div class="container">
   <div class="footer-grid">
@@ -294,6 +352,18 @@ body.drawer-open{overflow:hidden}
 <script>
 const toast=document.getElementById('toast');let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+
+const favoriteStorageKey='afstore_favorites_v1';
+let favoriteIds=[];
+try{favoriteIds=JSON.parse(localStorage.getItem(favoriteStorageKey)||'[]');if(!Array.isArray(favoriteIds))favoriteIds=[]}catch(error){favoriteIds=[]}
+function saveFavorites(){try{localStorage.setItem(favoriteStorageKey,JSON.stringify(favoriteIds))}catch(error){notify('No se pudieron guardar los favoritos en este navegador.')}}
+function makeHeartButton(productId){const button=document.createElement('button');button.type='button';button.className='favorite-heart';button.dataset.favorite=productId;button.setAttribute('aria-label','Añadir a favoritos');button.innerHTML='<span>♡</span>';return button}
+function syncFavoriteButtons(){document.querySelectorAll('[data-favorite]').forEach(button=>{const saved=favoriteIds.includes(button.dataset.favorite);button.classList.toggle('is-favorite',saved);button.querySelector('span').textContent=saved?'♥':'♡';button.setAttribute('aria-label',saved?'Quitar de favoritos':'Añadir a favoritos');button.setAttribute('aria-pressed',String(saved))})}
+function renderFavorites(){const grid=document.getElementById('favoriteGrid');const empty=document.getElementById('favoritesEmpty');grid.innerHTML='';const products=[...document.querySelectorAll('#productGrid .product')];const saved=products.filter(card=>favoriteIds.includes(card.dataset.productId));empty.hidden=saved.length>0;saved.forEach(card=>{const copy=card.cloneNode(true);const oldButton=copy.querySelector('[data-favorite]');if(oldButton)oldButton.remove();const image=copy.querySelector('.product-image');image.appendChild(makeHeartButton(card.dataset.productId));copy.querySelector('[data-demo]')?.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.'));grid.appendChild(copy)});syncFavoriteButtons()}
+function toggleFavorite(productId){if(favoriteIds.includes(productId)){favoriteIds=favoriteIds.filter(id=>id!==productId);notify('Producto eliminado de tus favoritos.')}else{favoriteIds.push(productId);notify('Producto guardado en tus favoritos.')}saveFavorites();renderFavorites()}
+document.querySelectorAll('#productGrid .product').forEach((card,index)=>{card.dataset.productId='afstore-demo-'+(index+1);card.querySelector('.product-image').appendChild(makeHeartButton(card.dataset.productId))});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-favorite]');if(button){event.preventDefault();toggleFavorite(button.dataset.favorite)}});
+
 document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.')));
 document.getElementById('accountBtn').addEventListener('click',()=>notify('El acceso de clientes todavía no está configurado.'));
 document.getElementById('cartBtn').addEventListener('click',()=>notify('El carrito se activará cuando estén listos los productos.'));
@@ -320,8 +390,12 @@ backdrop.addEventListener('click',()=>{closeCatalog();closeRightMenu()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(drawer.classList.contains('open')){closeCatalog();catalogToggle.focus()}else if(rightDrawer.classList.contains('open')){closeRightMenu();rightMenuToggle.focus()}}});
 function chooseCategory(category){document.querySelectorAll('.category-link').forEach(link=>link.classList.toggle('active',link.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts();closeCatalog()}
 document.querySelectorAll('.catalog-drawer [data-category]').forEach(link=>link.addEventListener('click',()=>chooseCategory(link.dataset.category)));
-document.querySelectorAll('[data-right-home]').forEach(link=>link.addEventListener('click',()=>closeRightMenu()));
-document.querySelectorAll('[data-coming]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const label=link.dataset.coming;closeRightMenu();notify(label+' estará disponible cuando diseñemos esa sección.')}));
+
+function showPage(page){document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites()}
+document.querySelectorAll('[data-right-home],[data-go-home]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage('home')}));
+document.querySelectorAll('[data-view-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage(link.dataset.viewTarget==='favoritos'?'favorites':'support')}));
+document.getElementById('supportForm').addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.reportValidity())return;notify('El formulario está diseñado, pero el envío aún no está conectado.');});
+renderFavorites();
 document.querySelectorAll('[data-pick]').forEach(link=>link.addEventListener('click',()=>{chooseCategory(link.dataset.pick);document.getElementById('productos').scrollIntoView({behavior:'smooth'})}));
 </script>
 </body>
