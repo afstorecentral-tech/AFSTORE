@@ -228,6 +228,37 @@ body.drawer-open{overflow:hidden}
 @media(max-width:700px){.favorite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-view{padding:30px 0 45px}.page-title{font-size:27px}.support-card{padding:19px}.favorite-heart{width:33px;height:33px;top:8px;right:8px}}
 @media(max-width:420px){.favorite-grid{grid-template-columns:1fr 1fr}.favorite-grid .product-image{height:135px}}
 
+
+.phone-demo .product-bottom{gap:7px;align-items:flex-start;flex-wrap:wrap}
+.phone-demo .placeholder{font-size:9px;line-height:1.5}
+.product-detail{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:30px;background:#fff;border:1px solid var(--line);padding:24px;border-radius:6px}
+.detail-image{background:#f4f2f6;min-height:360px;display:grid;place-items:center}
+.detail-image img{width:100%;height:360px;object-fit:contain;padding:22px;mix-blend-mode:multiply}
+.detail-info h2{font:700 29px Manrope,sans-serif;letter-spacing:-.8px;margin:10px 0}
+.detail-price{font:700 22px Manrope,sans-serif;color:var(--purple);margin:14px 0}
+.detail-desc{font-size:12px;line-height:1.8;color:#77717f}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.detail-actions button{min-height:42px}
+.cart-list{display:grid;gap:12px}
+.cart-row{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);padding:12px;border-radius:5px}
+.cart-row img{width:76px;height:76px;object-fit:contain;background:#f4f2f6}
+.cart-row h3{font-size:13px;margin:0 0 5px}
+.cart-row p{font-size:10px;color:#77717f;margin:0}
+.cart-remove{border:0;background:none;color:#7955a7;font-size:10px;font-weight:700}
+.cart-summary{margin-top:18px;padding:18px;background:#fff;border:1px solid var(--line);max-width:380px}
+.cart-summary strong{font:700 20px Manrope,sans-serif}
+.review-panel{margin-top:25px;background:#fff;border:1px solid var(--line);padding:23px;border-radius:6px}
+.review-panel h2{font:700 20px Manrope,sans-serif;margin:0 0 16px}
+.review-form{display:grid;gap:12px;max-width:620px}
+.review-form label{font-size:11px;font-weight:700}
+.review-form select,.review-form textarea{border:1px solid #e5e1e9;border-radius:4px;padding:12px;font:12px "DM Sans",sans-serif;background:#fff}
+.review-form textarea{min-height:95px;resize:vertical}
+.review-list{display:grid;gap:12px;margin-top:22px}
+.review-item{border-top:1px solid #f0eef2;padding-top:12px}
+.review-stars{color:#8a62bb;letter-spacing:2px}
+.review-item p{font-size:12px;line-height:1.6;color:#625d68;margin:6px 0}
+@media(max-width:700px){.product-detail{grid-template-columns:1fr;padding:14px;gap:16px}.detail-image,.detail-image img{min-height:220px;height:220px}.detail-info h2{font-size:24px}.cart-row{grid-template-columns:60px 1fr auto;gap:9px}.cart-row img{width:60px;height:60px}.review-panel{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -307,6 +338,7 @@ body.drawer-open{overflow:hidden}
     <article class="product" data-name="Reloj inteligente" data-category="Accesorios"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Reloj de ejemplo"></div><div class="product-info"><div class="product-type">Accesorios</div><h3>Reloj inteligente</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
     <article class="product" data-name="Teclado para ordenador" data-category="Informática"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Teclado de ejemplo"></div><div class="product-info"><div class="product-type">Informática</div><h3>Teclado para ordenador</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
     <article class="product" data-name="Altavoz portátil" data-category="Audio"><div class="product-image"><span class="sample">Imagen de ejemplo</span><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Altavoz de ejemplo"></div><div class="product-info"><div class="product-type">Audio</div><h3>Altavoz portátil</h3><div class="product-bottom"><span class="placeholder">Próximamente</span><button class="outline" type="button" data-demo>Detalles</button></div></div></article>
+    <article class="product phone-demo" data-name="AF Phone X1" data-category="Móviles" data-product-id="afstore-phone-x1"><div class="product-image"><span class="sample">Producto simulado</span><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Teléfono móvil de ejemplo"><button class="favorite-heart" type="button" data-favorite="afstore-phone-x1" aria-label="Añadir a favoritos"><span>♡</span></button></div><div class="product-info"><div class="product-type">Móviles · AFSTORE</div><h3>AF Phone X1</h3><div class="product-bottom"><span class="placeholder">299,00 € · precio ficticio</span><button class="outline" type="button" data-open-product>Ver producto</button></div></div></article>
   </div>
   <p class="note">Estas tarjetas son únicamente una muestra del diseño. Todavía no hay productos reales, precios, existencias, envíos ni pagos configurados.</p>
 </div></section>
@@ -339,6 +371,8 @@ body.drawer-open{overflow:hidden}
     </div>
   </div>
 </section>
+<section class="page-view" id="productDetailView" hidden><div class="container"><a class="page-back" href="#inicio" data-go-home>← Volver a la tienda</a><div class="section-kicker">FICHA DE PRODUCTO · SIMULACIÓN</div><div class="product-detail"><div class="detail-image"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="AF Phone X1, móvil de demostración"></div><div class="detail-info"><div class="product-type">MÓVILES · AFSTORE</div><h2>AF Phone X1</h2><div class="detail-price">299,00 €</div><p class="detail-desc">Un teléfono ficticio creado para probar cómo funcionaría la tienda: ficha de producto, favoritos, carrito y opiniones.</p><p class="detail-desc"><strong>Estado:</strong> producto de demostración. No está a la venta y no se realiza ningún cobro.</p><div class="detail-actions"><button class="primary" type="button" id="addPhoneToCart">Añadir al carrito <span>＋</span></button><button class="outline" type="button" id="detailFavorite">♡ Favorito</button></div><div class="product-type">Valoración media: <strong id="averageRating">Aún sin valoraciones</strong></div></div></div><div class="review-panel"><h2>Valoraciones y comentarios</h2><form class="review-form" id="reviewForm"><div><label for="reviewRating">Tu valoración</label><br><select id="reviewRating" required><option value="">Selecciona una puntuación</option><option value="5">★★★★★ · 5 estrellas</option><option value="4">★★★★☆ · 4 estrellas</option><option value="3">★★★☆☆ · 3 estrellas</option><option value="2">★★☆☆☆ · 2 estrellas</option><option value="1">★☆☆☆☆ · 1 estrella</option></select></div><div><label for="reviewComment">Tu comentario</label><br><textarea id="reviewComment" placeholder="Escribe tu opinión sobre este producto..." maxlength="1000" required></textarea></div><button class="primary support-submit" type="submit">Publicar valoración <span>→</span></button><p class="support-note">Las opiniones de esta simulación se guardan únicamente en este navegador.</p></form><div class="review-list" id="reviewList"></div></div></div></section>
+<section class="page-view" id="cartView" hidden><div class="container"><a class="page-back" href="#inicio" data-go-home>← Volver a la tienda</a><div class="section-kicker">TU COMPRA · SIMULACIÓN</div><h1 class="page-title">Tu carrito</h1><p class="page-intro">Aquí aparecen los productos que añadas durante esta prueba.</p><div class="empty-state" id="cartEmpty"><div class="empty-heart">＋</div><h3>Tu carrito está vacío</h3><p>Vuelve a la tienda y añade el AF Phone X1 para probarlo.</p><a class="primary" href="#inicio" data-go-home>Volver a la tienda <span>→</span></a></div><div class="cart-list" id="cartList"></div><div class="cart-summary" id="cartSummary" hidden><div class="product-type">TOTAL SIMULADO</div><strong id="cartTotal">0,00 €</strong><p class="support-note">No se realizará ningún pago.</p><button class="primary" type="button" id="demoCheckout" style="margin-top:12px">Simular finalizar compra</button></div></div></section>
 </main>
 <footer class="footer"><div class="container">
   <div class="footer-grid">
@@ -360,13 +394,13 @@ function saveFavorites(){try{localStorage.setItem(favoriteStorageKey,JSON.string
 function makeHeartButton(productId){const button=document.createElement('button');button.type='button';button.className='favorite-heart';button.dataset.favorite=productId;button.setAttribute('aria-label','Añadir a favoritos');button.innerHTML='<span>♡</span>';return button}
 function syncFavoriteButtons(){document.querySelectorAll('[data-favorite]').forEach(button=>{const saved=favoriteIds.includes(button.dataset.favorite);button.classList.toggle('is-favorite',saved);button.querySelector('span').textContent=saved?'♥':'♡';button.setAttribute('aria-label',saved?'Quitar de favoritos':'Añadir a favoritos');button.setAttribute('aria-pressed',String(saved))})}
 function renderFavorites(){const grid=document.getElementById('favoriteGrid');const empty=document.getElementById('favoritesEmpty');grid.innerHTML='';const products=[...document.querySelectorAll('#productGrid .product')];const saved=products.filter(card=>favoriteIds.includes(card.dataset.productId));empty.hidden=saved.length>0;saved.forEach(card=>{const copy=card.cloneNode(true);const oldButton=copy.querySelector('[data-favorite]');if(oldButton)oldButton.remove();const image=copy.querySelector('.product-image');image.appendChild(makeHeartButton(card.dataset.productId));copy.querySelector('[data-demo]')?.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.'));grid.appendChild(copy)});syncFavoriteButtons()}
-function toggleFavorite(productId){if(favoriteIds.includes(productId)){favoriteIds=favoriteIds.filter(id=>id!==productId);notify('Producto eliminado de tus favoritos.')}else{favoriteIds.push(productId);notify('Producto guardado en tus favoritos.')}saveFavorites();renderFavorites()}
+function toggleFavorite(productId){if(favoriteIds.includes(productId)){favoriteIds=favoriteIds.filter(id=>id!==productId);notify('Producto eliminado de tus favoritos.')}else{favoriteIds.push(productId);notify('Producto guardado en tus favoritos.')}saveFavorites();renderFavorites();if(productId==='afstore-phone-x1'&&document.getElementById('detailFavorite'))syncDetailFavorite()}
 document.querySelectorAll('#productGrid .product').forEach((card,index)=>{card.dataset.productId='afstore-demo-'+(index+1);card.querySelector('.product-image').appendChild(makeHeartButton(card.dataset.productId))});
 document.addEventListener('click',event=>{const button=event.target.closest('[data-favorite]');if(button){event.preventDefault();toggleFavorite(button.dataset.favorite)}});
 
 document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.')));
 document.getElementById('accountBtn').addEventListener('click',()=>notify('El acceso de clientes todavía no está configurado.'));
-document.getElementById('cartBtn').addEventListener('click',()=>notify('El carrito se activará cuando estén listos los productos.'));
+document.getElementById('cartBtn').addEventListener('click',()=>showPage('cart'));
 const searchInput=document.getElementById('searchInput');
 function filterProducts(){const term=searchInput.value.trim().toLocaleLowerCase('es');let count=0;document.querySelectorAll('.product').forEach(card=>{const match=(card.dataset.name+' '+card.dataset.category).toLocaleLowerCase('es').includes(term);card.hidden=!match;if(match)count++});if(term&&count===0)notify('No hay coincidencias en esta vista previa.')}
 document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterProducts();document.getElementById('productos').scrollIntoView({behavior:'smooth'})});
@@ -391,11 +425,28 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(drawer.c
 function chooseCategory(category){document.querySelectorAll('.category-link').forEach(link=>link.classList.toggle('active',link.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts();closeCatalog()}
 document.querySelectorAll('.catalog-drawer [data-category]').forEach(link=>link.addEventListener('click',()=>chooseCategory(link.dataset.category)));
 
-function showPage(page){document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites()}
+function showPage(page){document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';document.getElementById('productDetailView').hidden=page!=='product';document.getElementById('cartView').hidden=page!=='cart';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites();if(page==='cart')renderCart();if(page==='product')renderReviews()}
 document.querySelectorAll('[data-right-home],[data-go-home]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage('home')}));
 document.querySelectorAll('[data-view-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage(link.dataset.viewTarget==='favoritos'?'favorites':'support')}));
 document.getElementById('supportForm').addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.reportValidity())return;notify('El formulario está diseñado, pero el envío aún no está conectado.');});
 renderFavorites();
+
+const phoneId='afstore-phone-x1',phonePrice=299;
+let cartItems=[];try{cartItems=JSON.parse(localStorage.getItem('afstore_demo_cart')||'[]')}catch(error){cartItems=[]}
+let reviews=[];try{reviews=JSON.parse(localStorage.getItem('afstore_demo_reviews')||'[]')}catch(error){reviews=[]}
+function saveCart(){localStorage.setItem('afstore_demo_cart',JSON.stringify(cartItems))}
+function addPhone(){const item=cartItems.find(x=>x.id===phoneId);if(item)item.quantity++;else cartItems.push({id:phoneId,name:'AF Phone X1',price:phonePrice,quantity:1});saveCart();renderCart();notify('AF Phone X1 añadido al carrito.')}
+function renderCart(){const list=document.getElementById('cartList'),empty=document.getElementById('cartEmpty'),summary=document.getElementById('cartSummary');list.innerHTML='';empty.hidden=cartItems.length>0;summary.hidden=cartItems.length===0;cartItems.forEach(item=>{const row=document.createElement('div');row.className='cart-row';row.innerHTML='<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=240&q=75" alt=""><div><h3>'+item.name+'</h3><p>'+item.price.toFixed(2).replace('.',',')+' € · Cantidad: '+item.quantity+'</p></div><button class="cart-remove" type="button" data-remove-cart="'+item.id+'">Eliminar</button>';list.appendChild(row)});const total=cartItems.reduce((sum,item)=>sum+item.price*item.quantity,0);document.getElementById('cartTotal').textContent=total.toFixed(2).replace('.',',')+' €'}
+document.getElementById('addPhoneToCart').addEventListener('click',addPhone);
+document.getElementById('cartList').addEventListener('click',event=>{const button=event.target.closest('[data-remove-cart]');if(!button)return;cartItems=cartItems.filter(item=>item.id!==button.dataset.removeCart);saveCart();renderCart();notify('Producto eliminado del carrito.')});
+document.getElementById('demoCheckout').addEventListener('click',()=>notify('¡Simulación completada! No se ha realizado ningún pago.'));
+document.getElementById('detailFavorite').addEventListener('click',()=>{toggleFavorite(phoneId);syncDetailFavorite()});
+function syncDetailFavorite(){const saved=favoriteIds.includes(phoneId),button=document.getElementById('detailFavorite');button.textContent=saved?'♥ Guardado en favoritos':'♡ Añadir a favoritos'}
+function renderReviews(){const list=document.getElementById('reviewList');list.innerHTML='';if(!reviews.length)list.innerHTML='<p class="support-note">Todavía no hay valoraciones. ¡Sé el primero en opinar!</p>';reviews.forEach(review=>{const item=document.createElement('div');item.className='review-item';const stars='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);const safe=document.createElement('p');safe.textContent=review.comment;item.innerHTML='<div class="review-stars">'+stars+'</div>';item.appendChild(safe);list.appendChild(item)});if(reviews.length){const avg=reviews.reduce((s,r)=>s+r.rating,0)/reviews.length;document.getElementById('averageRating').textContent=avg.toFixed(1)+'/5 ('+reviews.length+')'}else document.getElementById('averageRating').textContent='Aún sin valoraciones';syncDetailFavorite()}
+document.getElementById('reviewForm').addEventListener('submit',event=>{event.preventDefault();const rating=Number(document.getElementById('reviewRating').value),comment=document.getElementById('reviewComment').value.trim();if(!rating||!comment)return;reviews.push({rating,comment});localStorage.setItem('afstore_demo_reviews',JSON.stringify(reviews));event.currentTarget.reset();renderReviews();notify('Tu valoración se ha guardado.')});
+document.querySelectorAll('[data-open-product]').forEach(button=>button.addEventListener('click',()=>showPage('product')));
+document.getElementById('productGrid').addEventListener('click',event=>{if(event.target.closest('[data-open-product]'))showPage('product')});
+
 document.querySelectorAll('[data-pick]').forEach(link=>link.addEventListener('click',()=>{chooseCategory(link.dataset.pick);document.getElementById('productos').scrollIntoView({behavior:'smooth'})}));
 </script>
 </body>
