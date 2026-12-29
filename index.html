@@ -124,6 +124,18 @@ button{cursor:pointer}
 body.drawer-open{overflow:hidden}
 @media(max-width:620px){.nav-inner{gap:19px}.catalog-toggle{font-size:10px}.drawer-top{padding:22px 19px 17px}.catalog-drawer .category-link{height:42px}}
 
+
+/* Menú de navegación lateral derecho */
+.menu-action{margin-left:2px}
+.right-drawer{position:fixed;z-index:40;right:0;top:0;bottom:0;width:min(340px,88vw);background:#fff;box-shadow:-12px 0 35px #17121f20;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.right-drawer.open{transform:translateX(0)}
+.right-menu-list{padding:7px 12px}
+.right-menu-link{height:55px;display:flex;align-items:center;gap:13px;padding:0 13px;border-bottom:1px solid #f0eef2;font-size:12px;color:#514c57}
+.right-menu-link:hover{background:#f8f5fb;color:var(--purple)}
+.right-menu-link small{margin-left:auto;font-size:20px;color:#aaa5b0}
+.right-menu-icon{width:30px;height:30px;display:grid;place-items:center;background:#f3eef8;border-radius:4px;color:var(--purple);font-size:19px}
+@media(max-width:620px){.menu-action span{display:none}.actions{gap:7px}.action{padding:4px}}
+
 </style>
 </head>
 <body>
@@ -138,6 +150,7 @@ body.drawer-open{overflow:hidden}
     <div class="actions">
       <button class="action" id="accountBtn" type="button" aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg><span>Mi cuenta</span></button>
       <button class="action" id="cartBtn" type="button" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Carrito</span></button>
+      <button class="action menu-action" id="rightMenuToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="rightDrawer"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menú</span></button>
     </div>
   </div>
   <nav class="nav"><div class="container nav-inner"><button class="catalog-toggle" id="catalogToggle" type="button" aria-expanded="false" aria-controls="catalogDrawer"><span class="hamburger">☰</span> Catálogo</button><a href="#inicio">Inicio</a><a href="#categorias-destacadas">Categorías</a><a href="#productos">Productos destacados</a></div></nav>
@@ -161,6 +174,16 @@ body.drawer-open{overflow:hidden}
     <a class="category-link" href="#productos" data-category="Otros">Otros productos <small>›</small></a>
   </div>
   <div class="drawer-foot">Selecciona una categoría para filtrar el catálogo.</div>
+</aside>
+<aside class="right-drawer" id="rightDrawer" aria-label="Menú de navegación" aria-hidden="true">
+  <div class="drawer-top"><div><span class="section-kicker">AFSTORE CENTRAL</span><h2>Tu espacio</h2></div><button class="drawer-close" id="rightDrawerClose" type="button" aria-label="Cerrar menú">×</button></div>
+  <div class="drawer-caption">NAVEGACIÓN</div>
+  <nav class="right-menu-list">
+    <a class="right-menu-link" href="#inicio" data-right-home><span class="right-menu-icon">⌂</span><span>Inicio</span><small>›</small></a>
+    <a class="right-menu-link" href="#favoritos" data-coming="Tus favoritos"><span class="right-menu-icon">♡</span><span>Tus favoritos</span><small>›</small></a>
+    <a class="right-menu-link" href="#atencion" data-coming="Atención al cliente"><span class="right-menu-icon">?</span><span>Atención al cliente</span><small>›</small></a>
+  </nav>
+  <div class="drawer-foot">Tus accesos principales de AFSTORE.</div>
 </aside>
 <main>
 <section class="hero-area" id="inicio"><div class="container hero-layout">
@@ -216,16 +239,26 @@ function filterProducts(){const term=searchInput.value.trim().toLocaleLowerCase(
 document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterProducts();document.getElementById('productos').scrollIntoView({behavior:'smooth'})});
 searchInput.addEventListener('input',filterProducts);
 const drawer=document.getElementById('catalogDrawer');
+const rightDrawer=document.getElementById('rightDrawer');
 const backdrop=document.getElementById('drawerBackdrop');
 const catalogToggle=document.getElementById('catalogToggle');
-function openCatalog(){drawer.classList.add('open');backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('show'));drawer.setAttribute('aria-hidden','false');catalogToggle.setAttribute('aria-expanded','true');document.body.classList.add('drawer-open');document.getElementById('drawerClose').focus()}
-function closeCatalog(){drawer.classList.remove('open');backdrop.classList.remove('show');drawer.setAttribute('aria-hidden','true');catalogToggle.setAttribute('aria-expanded','false');document.body.classList.remove('drawer-open');setTimeout(()=>{if(!drawer.classList.contains('open'))backdrop.hidden=true},260);catalogToggle.focus()}
-catalogToggle.addEventListener('click',openCatalog);
+const rightMenuToggle=document.getElementById('rightMenuToggle');
+function showBackdrop(){backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('show'));document.body.classList.add('drawer-open')}
+function hideBackdrop(){backdrop.classList.remove('show');document.body.classList.remove('drawer-open');setTimeout(()=>{if(!drawer.classList.contains('open')&&!rightDrawer.classList.contains('open'))backdrop.hidden=true},260)}
+function openCatalog(){rightDrawer.classList.remove('open');rightDrawer.setAttribute('aria-hidden','true');rightMenuToggle.setAttribute('aria-expanded','false');drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');catalogToggle.setAttribute('aria-expanded','true');showBackdrop();document.getElementById('drawerClose').focus()}
+function closeCatalog(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');catalogToggle.setAttribute('aria-expanded','false');hideBackdrop()}
+function openRightMenu(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');catalogToggle.setAttribute('aria-expanded','false');rightDrawer.classList.add('open');rightDrawer.setAttribute('aria-hidden','false');rightMenuToggle.setAttribute('aria-expanded','true');showBackdrop();document.getElementById('rightDrawerClose').focus()}
+function closeRightMenu(){rightDrawer.classList.remove('open');rightDrawer.setAttribute('aria-hidden','true');rightMenuToggle.setAttribute('aria-expanded','false');hideBackdrop()}
+catalogToggle.addEventListener('click',()=>drawer.classList.contains('open')?closeCatalog():openCatalog());
+rightMenuToggle.addEventListener('click',()=>rightDrawer.classList.contains('open')?closeRightMenu():openRightMenu());
 document.getElementById('drawerClose').addEventListener('click',closeCatalog);
-backdrop.addEventListener('click',closeCatalog);
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&drawer.classList.contains('open'))closeCatalog()});
+document.getElementById('rightDrawerClose').addEventListener('click',closeRightMenu);
+backdrop.addEventListener('click',()=>{closeCatalog();closeRightMenu()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(drawer.classList.contains('open')){closeCatalog();catalogToggle.focus()}else if(rightDrawer.classList.contains('open')){closeRightMenu();rightMenuToggle.focus()}}});
 function chooseCategory(category){document.querySelectorAll('.category-link').forEach(link=>link.classList.toggle('active',link.dataset.category===category));searchInput.value=category==='Todos'?'':category;filterProducts();closeCatalog()}
 document.querySelectorAll('.catalog-drawer [data-category]').forEach(link=>link.addEventListener('click',()=>chooseCategory(link.dataset.category)));
+document.querySelectorAll('[data-right-home]').forEach(link=>link.addEventListener('click',()=>closeRightMenu()));
+document.querySelectorAll('[data-coming]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const label=link.dataset.coming;closeRightMenu();notify(label+' estará disponible cuando diseñemos esa sección.')}));
 document.querySelectorAll('[data-pick]').forEach(link=>link.addEventListener('click',()=>{chooseCategory(link.dataset.pick);document.getElementById('productos').scrollIntoView({behavior:'smooth'})}));
 </script>
 </body>
