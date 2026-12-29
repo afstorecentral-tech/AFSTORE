@@ -348,14 +348,26 @@ body.drawer-open{overflow:hidden}
 </aside>
 <aside class="right-drawer" id="rightDrawer" aria-label="Menú de navegación" aria-hidden="true">
   <div class="drawer-top"><div><span class="section-kicker">AFSTORE CENTRAL</span><h2 id="rightDrawerTitle">Tu espacio</h2><p id="adminMenuStatus" hidden style="margin:8px 0 0;padding:7px 9px;background:#f2edf8;color:#6841a5;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.06em">✓ MODO ADMINISTRADOR ACTIVO</p></div><button class="drawer-close" id="rightDrawerClose" type="button" aria-label="Cerrar menú">×</button></div>
-  <div class="drawer-caption">NAVEGACIÓN</div>
-  <nav class="right-menu-list">
-    <a class="right-menu-link" href="#inicio" data-right-home><span class="right-menu-icon">⌂</span><span>Inicio</span><small>›</small></a>
-    <a class="right-menu-link" href="#favoritos" data-view-target="favoritos"><span class="right-menu-icon">♡</span><span>Tus favoritos</span><small>›</small></a>
-    <a class="right-menu-link" href="#direcciones" data-view-target="direcciones"><span class="right-menu-icon">⌖</span><span>Mis direcciones</span><small>›</small></a>
-    <a class="right-menu-link" href="#atencion" data-view-target="atencion"><span class="right-menu-icon">?</span><span>Atención al cliente</span><small>›</small></a>
-  </nav>
-  <div class="drawer-foot">Tus accesos principales de AFSTORE.</div>
+  <div id="customerMenu">
+    <div class="drawer-caption">NAVEGACIÓN</div>
+    <nav class="right-menu-list">
+      <a class="right-menu-link" href="#inicio" data-right-home><span class="right-menu-icon">⌂</span><span>Inicio</span><small>›</small></a>
+      <a class="right-menu-link" href="#favoritos" data-view-target="favoritos"><span class="right-menu-icon">♡</span><span>Tus favoritos</span><small>›</small></a>
+      <a class="right-menu-link" href="#direcciones" data-view-target="direcciones"><span class="right-menu-icon">⌖</span><span>Mis direcciones</span><small>›</small></a>
+      <a class="right-menu-link" href="#atencion" data-view-target="atencion"><span class="right-menu-icon">?</span><span>Atención al cliente</span><small>›</small></a>
+    </nav>
+    <div class="drawer-foot">Tus accesos principales de AFSTORE.</div>
+  </div>
+  <div id="adminMenu" hidden>
+    <div class="drawer-caption">ZONA PRIVADA · AFSTORE CENTRAL</div>
+    <div class="right-menu-list">
+      <div class="right-menu-link" style="height:auto;align-items:flex-start;padding:17px 13px;line-height:1.6">
+        <span class="right-menu-icon">◆</span>
+        <span><strong>Acceso de administrador</strong><br><span style="font-size:10px;color:#89848f">Este menú es exclusivo de la cuenta autorizada. Aquí irán las herramientas para gestionar AFSTORE.</span></span>
+      </div>
+    </div>
+    <div class="drawer-foot">Sesión administrativa protegida.</div>
+  </div>
 </aside>
 <main>
 <div id="homeContent">
@@ -506,7 +518,7 @@ function authNotice(message){ authMessage.textContent = message || ""; }
 function setAuthMode(mode){ authMode=mode; const login = mode === "login"; document.getElementById("loginForm").hidden = !login; document.getElementById("signupForm").hidden = login; document.getElementById("loginTab").classList.toggle("active",login); document.getElementById("signupTab").classList.toggle("active",!login); document.getElementById("loginTab").setAttribute("aria-selected",String(login)); document.getElementById("signupTab").setAttribute("aria-selected",String(!login)); document.getElementById("authTitle").textContent = login ? "Bienvenido a AFSTORE" : "Crea tu cuenta"; authNotice(""); }
 function openAuth(mode="login", message=""){ setAuthMode(mode); authNotice(message); authOverlay.hidden=false; updateAccountUI(); document.body.style.overflow="hidden"; setTimeout(()=>document.querySelector(mode==="login"?"#loginUsername":"#signupUsername")?.focus(),30); }
 function closeAuth(){ authOverlay.hidden=true; document.body.style.overflow=""; }
-function updateAccountUI(){ const button=document.getElementById("accountBtn"); const label=button.querySelector("span"); label.textContent=currentUser ? (currentUsername ? "@"+currentUsername : "Mi cuenta") : "Mi cuenta"; button.setAttribute("aria-label",currentUser ? "Cuenta de "+(currentUsername||"cliente") : "Mi cuenta"); document.getElementById("signOutBtn").hidden=!currentUser; document.getElementById("loginForm").hidden=!!currentUser || authMode!=="login"; document.getElementById("signupForm").hidden=!!currentUser || authMode!=="signup"; document.getElementById("loginTab").parentElement.hidden=!!currentUser; document.getElementById("authTitle").textContent=currentUser ? "Tu cuenta AFSTORE" : (authMode==="login" ? "Bienvenido a AFSTORE" : "Crea tu cuenta"); document.getElementById("adminMenuStatus").hidden=!currentUser||!isAdmin; document.getElementById("rightDrawerTitle").textContent=isAdmin?"Administración":"Tu espacio"; if(currentUser) authNotice("Sesión iniciada como @"+(currentUsername||"cliente")+"."); }
+function updateAccountUI(){ const button=document.getElementById("accountBtn"); const label=button.querySelector("span"); label.textContent=currentUser ? (currentUsername ? "@"+currentUsername : "Mi cuenta") : "Mi cuenta"; button.setAttribute("aria-label",currentUser ? "Cuenta de "+(currentUsername||"cliente") : "Mi cuenta"); document.getElementById("signOutBtn").hidden=!currentUser; document.getElementById("loginForm").hidden=!!currentUser || authMode!=="login"; document.getElementById("signupForm").hidden=!!currentUser || authMode!=="signup"; document.getElementById("loginTab").parentElement.hidden=!!currentUser; document.getElementById("authTitle").textContent=currentUser ? "Tu cuenta AFSTORE" : (authMode==="login" ? "Bienvenido a AFSTORE" : "Crea tu cuenta"); document.getElementById("adminMenuStatus").hidden=!currentUser||!isAdmin; document.getElementById("rightDrawerTitle").textContent=isAdmin?"Administración":"Tu espacio"; document.getElementById("customerMenu").hidden=!!currentUser&&isAdmin; document.getElementById("adminMenu").hidden=!(currentUser&&isAdmin); if(currentUser) authNotice("Sesión iniciada como @"+(currentUsername||"cliente")+"."); }
 async function refreshAdminStatus(){ if(!currentUser){isAdmin=false;updateAccountUI();return} const {data,error}=await supabase.rpc("is_current_user_admin"); isAdmin=!error&&data===true; updateAccountUI(); if(error)console.warn("AFSTORE admin check:",error.message); }
 async function refreshAuth(){ const {data:{session}}=await supabase.auth.getSession(); currentUser=session?.user||null; currentUsername=currentUser?.user_metadata?.username||""; if(currentUser&&!currentUsername){ const {data}=await supabase.from("profiles").select("username").eq("id",currentUser.id).maybeSingle(); currentUsername=data?.username||""; } updateAccountUI(); await refreshAdminStatus(); }
 supabase.auth.onAuthStateChange((_event,session)=>{ currentUser=session?.user||null; currentUsername=currentUser?.user_metadata?.username||""; if(!currentUser)isAdmin=false; updateAccountUI(); refreshAdminStatus(); });
