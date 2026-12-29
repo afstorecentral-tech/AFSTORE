@@ -11,6 +11,7 @@ create table if not exists private.admin_users (
 );
 
 revoke all on schema private from public, anon, authenticated;
+alter table private.admin_users enable row level security;
 revoke all on table private.admin_users from public, anon, authenticated;
 
 create or replace function public.is_current_user_admin()
