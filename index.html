@@ -1006,7 +1006,7 @@ function renderReviews(){
 }
 function openProductDetail(productId){
  const product=storeProducts.find(item=>item.id===productId);if(!product)return;selectedProduct=product;
- const image=document.getElementById('detailProductImage');image.src=product.image_url||'';image.alt=product.name;
+ const image=document.getElementById('detailProductImage'),imageUrl=safeProductImage(product.image_url);image.hidden=!imageUrl;if(imageUrl)image.src=imageUrl;else image.removeAttribute('src');image.alt=product.name;
  document.getElementById('detailProductCategory').textContent=product.category||'AFSTORE';
  document.getElementById('detailProductName').textContent=product.name;
  document.getElementById('detailProductPrice').textContent=moneyText(product.price);
