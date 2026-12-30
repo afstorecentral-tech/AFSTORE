@@ -904,7 +904,7 @@ document.getElementById('adminProductForm').addEventListener('submit',async even
   notify(id?'Producto actualizado.':'Producto guardado correctamente.');
   resetAdminProductForm();await loadAdminProducts();await loadStoreProducts();await refreshAdminDashboard();
  }catch(error){console.error('AFSTORE save product:',error);notify(error?.message||'No se pudo guardar el producto. Comprueba que el identificador web no esté repetido.')}
- finally{button.disabled=false;if(!form.elements.id.value)button.innerHTML='Guardar producto <span>→</span>'}
+ finally{button.disabled=false;button.innerHTML=form.elements.id.value?'Guardar cambios <span>→</span>':'Guardar producto <span>→</span>'}
 });
 document.getElementById('adminProductName').addEventListener('input',event=>{const slug=document.getElementById('adminProductSlug');if(!slug.dataset.edited)slug.value=slugifyProduct(event.target.value)});
 document.getElementById('adminProductSlug').addEventListener('input',event=>{event.target.dataset.edited=event.target.value?'1':''});
@@ -967,6 +967,7 @@ async function addSelectedProduct(){
  if(!currentUser){openAuth('login','Inicia sesión para utilizar el carrito.');return}
  if(!selectedProduct)return;
  if(selectedProduct.is_demo){notify('Este es un producto de demostración y no está disponible para compra.');return}
+ if(selectedProduct.price===null||selectedProduct.price===undefined){notify('Todavía falta definir el precio de este producto.');return}
  const stock=Number(selectedProduct.stock||0);
  if(stock<1){notify('Este producto no tiene existencias disponibles.');return}
  const {data:existing,error:findError}=await supabase.from('cart_items').select('id,quantity').eq('user_id',currentUser.id).eq('product_id',selectedProduct.id).maybeSingle();
@@ -1013,7 +1014,7 @@ function openProductDetail(productId){
  document.getElementById('detailProductDescription').textContent=product.description||'Consulta la información del producto con AFSTORE.';
  const stock=Number(product.stock||0);
  document.getElementById('detailProductAvailability').textContent=product.is_demo?'Producto de demostración. No está disponible para compra.':(stock>0?'Existencias registradas: '+stock+' unidades.':'Actualmente sin existencias.')+' Los pedidos y pagos reales todavía no están habilitados.';
- const add=document.getElementById('addSelectedProductToCart');add.disabled=!!product.is_demo||stock<1;add.style.opacity=add.disabled?'.55':'1';
+ const add=document.getElementById('addSelectedProductToCart');add.disabled=!!product.is_demo||stock<1||product.price===null||product.price===undefined;add.style.opacity=add.disabled?'.55':'1';
  document.getElementById('reviewForm').reset();selectedRating=0;paintRating();showPage('product');loadReviews();syncDetailFavorite();
 }
 document.getElementById('reviewForm').addEventListener('submit',async event=>{
