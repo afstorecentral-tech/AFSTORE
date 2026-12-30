@@ -788,7 +788,7 @@ async function toggleFavorite(productId){
  if(error){notify('No se pudo actualizar el favorito. Comprueba que has ejecutado el SQL de AFSTORE.');return}
  await loadFavorites();
  notify(exists?'Producto eliminado de tus favoritos.':'Producto guardado en tus favoritos.');
- if(productId===phoneId)syncDetailFavorite();
+ if(selectedProduct?.id===productId)syncDetailFavorite();
 }
 
 document.addEventListener('click',event=>{const button=event.target.closest('[data-favorite]');if(button){event.preventDefault();toggleFavorite(button.dataset.favorite)}});
