@@ -690,13 +690,10 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{eve
 const toast=document.getElementById('toast');let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
 
-const productDatabaseIds=[
- '00000000-0000-4000-8000-000000000001',
- '00000000-0000-4000-8000-000000000002',
- '00000000-0000-4000-8000-000000000003',
- '00000000-0000-4000-8000-000000000004',
- '00000000-0000-4000-8000-000000000005'
-];
+let storeProducts=[];
+let selectedProduct=null;
+let reviews=[];
+let cartItems=[];
 let favoriteIds=[];
 function makeHeartButton(productId){const button=document.createElement('button');button.type='button';button.className='favorite-heart';button.dataset.favorite=productId;button.setAttribute('aria-label','Añadir a favoritos');button.innerHTML='<span>♡</span>';return button}
 function syncFavoriteButtons(){document.querySelectorAll('[data-favorite]').forEach(button=>{const saved=favoriteIds.includes(button.dataset.favorite);button.classList.toggle('is-favorite',saved);button.querySelector('span').textContent=saved?'♥':'♡';button.setAttribute('aria-label',saved?'Quitar de favoritos':'Añadir a favoritos');button.setAttribute('aria-pressed',String(saved))})}
@@ -793,10 +790,10 @@ async function toggleFavorite(productId){
  notify(exists?'Producto eliminado de tus favoritos.':'Producto guardado en tus favoritos.');
  if(productId===phoneId)syncDetailFavorite();
 }
-document.querySelectorAll('#productGrid .product').forEach((card,index)=>{card.dataset.productId=productDatabaseIds[index]||('00000000-0000-4000-8000-'+String(index+6).padStart(12,'0'));if(!card.querySelector('[data-favorite]'))card.querySelector('.product-image').appendChild(makeHeartButton(card.dataset.productId))});
+
 document.addEventListener('click',event=>{const button=event.target.closest('[data-favorite]');if(button){event.preventDefault();toggleFavorite(button.dataset.favorite)}});
 
-document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>notify('Los productos reales se añadirán más adelante.')));
+
 
 document.getElementById('cartBtn').addEventListener('click',()=>{if(!currentUser){openAuth('login','Inicia sesión para utilizar tu carrito.');return}showPage('cart')});
 const searchInput=document.getElementById('searchInput');
@@ -864,24 +861,28 @@ async function loadCart(){
  renderCart();
 }
 async function loadReviews(){
- const {data,error}=await supabase.from('reviews').select('id,user_id,product_id,rating,comment,created_at').eq('product_id',phoneId).order('created_at',{ascending:false});
- if(error){console.warn('AFSTORE reviews:',error.message);return}
- const ids=[...new Set((data||[]).map(row=>row.user_id))];
- let profileMap={};
+ if(!selectedProduct){reviews=[];renderReviews();return}
+ const {data,error}=await supabase.from('reviews').select('id,user_id,product_id,rating,comment,created_at').eq('product_id',selectedProduct.id).order('created_at',{ascending:false});
+ if(error){console.warn('AFSTORE reviews:',error.message);reviews=[];renderReviews();return}
+ const ids=[...new Set((data||[]).map(row=>row.user_id))];let profileMap={};
  if(ids.length){const {data:profiles}=await supabase.from('profiles').select('id,username').in('id',ids);(profiles||[]).forEach(profile=>profileMap[profile.id]=profile.username)}
- reviews=(data||[]).map(row=>({...row,productId:row.product_id,username:profileMap[row.user_id]||'cliente'}));
- renderReviews();
+ reviews=(data||[]).map(row=>({...row,productId:row.product_id,username:profileMap[row.user_id]||'cliente'}));renderReviews();
 }
 async function loadAccountData(){await Promise.all([loadFavorites(),loadCart()]);}
-async function addPhone(){
- if(!currentUser){openAuth('login','Inicia sesión para añadir productos al carrito.');return}
- const {data:existing,error:findError}=await supabase.from('cart_items').select('id,quantity').eq('user_id',currentUser.id).eq('product_id',phoneId).maybeSingle();
+async function addSelectedProduct(){
+ if(!currentUser){openAuth('login','Inicia sesión para utilizar el carrito.');return}
+ if(!selectedProduct)return;
+ if(selectedProduct.is_demo){notify('Este es un producto de demostración y no está disponible para compra.');return}
+ const stock=Number(selectedProduct.stock||0);
+ if(stock<1){notify('Este producto no tiene existencias disponibles.');return}
+ const {data:existing,error:findError}=await supabase.from('cart_items').select('id,quantity').eq('user_id',currentUser.id).eq('product_id',selectedProduct.id).maybeSingle();
  if(findError){notify('No se pudo consultar tu carrito.');return}
+ if(existing&&Number(existing.quantity)>=stock){notify('Ya tienes en el carrito todas las unidades disponibles.');return}
  const result=existing
-  ? await supabase.from('cart_items').update({quantity:existing.quantity+1}).eq('id',existing.id).eq('user_id',currentUser.id)
-  : await supabase.from('cart_items').insert({user_id:currentUser.id,product_id:phoneId,quantity:1});
- if(result.error){notify('No se pudo añadir el producto. Comprueba que has ejecutado el SQL de AFSTORE.');return}
- await loadCart();notify('AF Phone X1 añadido al carrito.');
+  ? await supabase.from('cart_items').update({quantity:Number(existing.quantity)+1}).eq('id',existing.id).eq('user_id',currentUser.id)
+  : await supabase.from('cart_items').insert({user_id:currentUser.id,product_id:selectedProduct.id,quantity:1});
+ if(result.error){notify('No se pudo añadir el producto al carrito.');return}
+ await loadCart();notify('Producto añadido al carrito.');
 }
 function renderCart(){
  const list=document.getElementById('cartList'),empty=document.getElementById('cartEmpty'),summary=document.getElementById('cartSummary');
@@ -889,23 +890,47 @@ function renderCart(){
  cartItems.forEach(item=>{const row=document.createElement('div');row.className='cart-row';const image=document.createElement('img');image.src=item.imageUrl||'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=240&q=75';image.alt='';const details=document.createElement('div');const title=document.createElement('h3');title.textContent=item.name;const meta=document.createElement('p');meta.textContent=item.price.toFixed(2).replace('.',',')+' € · Cantidad: '+item.quantity;details.append(title,meta);const remove=document.createElement('button');remove.className='cart-remove';remove.type='button';remove.dataset.removeCart=item.id;remove.textContent='Eliminar';row.append(image,details,remove);list.appendChild(row)});
  const total=cartItems.reduce((sum,item)=>sum+item.price*item.quantity,0);document.getElementById('cartTotal').textContent=total.toFixed(2).replace('.',',')+' €';
 }
-document.getElementById('addPhoneToCart').addEventListener('click',addPhone);
+document.getElementById('addSelectedProductToCart').addEventListener('click',addSelectedProduct);
 document.getElementById('cartList').addEventListener('click',async event=>{const button=event.target.closest('[data-remove-cart]');if(!button||!currentUser)return;const {error}=await supabase.from('cart_items').delete().eq('id',button.dataset.removeCart).eq('user_id',currentUser.id);if(error){notify('No se pudo eliminar el producto.');return}await loadCart();notify('Producto eliminado del carrito.')});
 
 document.getElementById('demoCheckout').addEventListener('click',()=>notify('¡Simulación completada! No se ha realizado ningún pago.'));
-document.getElementById('detailFavorite').addEventListener('click',()=>{toggleFavorite(phoneId);syncDetailFavorite()});
-function syncDetailFavorite(){const saved=favoriteIds.includes(phoneId),button=document.getElementById('detailFavorite');button.textContent=saved?'♥ Guardado en favoritos':'♡ Añadir a favoritos'}
+document.getElementById('detailFavorite').addEventListener('click',()=>{if(selectedProduct)toggleFavorite(selectedProduct.id)});
+function syncDetailFavorite(){const button=document.getElementById('detailFavorite');if(!button||!selectedProduct)return;const saved=favoriteIds.includes(selectedProduct.id);button.textContent=saved?'♥ Guardado en favoritos':'♡ Añadir a favoritos'}
 let selectedRating=0;
-function productReviews(id){return reviews.filter(review=>(review.productId||phoneId)===id)}
+function productReviews(id){return reviews.filter(review=>review.productId===id)}
 function ratingSummary(id){const items=productReviews(id);if(!items.length)return {average:0,count:0};return {average:items.reduce((sum,item)=>sum+item.rating,0)/items.length,count:items.length}}
 function renderProductRatings(){document.querySelectorAll('#productGrid .product').forEach(card=>{const id=card.dataset.productId;const summary=ratingSummary(id);let line=card.querySelector('.product-rating');if(!line){line=document.createElement('div');line.className='product-rating';const title=card.querySelector('h3');if(title)title.before(line)}line.innerHTML=summary.count?'<span class="rating-stars">★★★★★</span><strong>'+summary.average.toFixed(1)+'</strong><span>('+summary.count+' valoraciones)</span>':'<span class="rating-stars">☆☆☆☆☆</span><span>0 valoraciones</span>'})}
 function paintRating(){document.querySelectorAll('#ratingPicker [data-rating]').forEach(button=>{const active=Number(button.dataset.rating)<=selectedRating;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(Number(button.dataset.rating)===selectedRating))});document.getElementById('ratingHint').textContent=selectedRating?selectedRating+' de 5 estrellas':'Pulsa las estrellas para puntuar.';document.getElementById('reviewRating').value=selectedRating||''}
 document.getElementById('ratingPicker').addEventListener('click',event=>{const button=event.target.closest('[data-rating]');if(!button)return;selectedRating=Number(button.dataset.rating);paintRating()});
-function renderReviews(){const list=document.getElementById('reviewList'),phoneReviews=productReviews(phoneId);list.innerHTML='';if(!phoneReviews.length)list.innerHTML='<p class="support-note">Todavía no hay valoraciones. ¡Sé el primero en opinar!</p>';phoneReviews.forEach(review=>{const item=document.createElement('div');item.className='review-item';const stars='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);const safe=document.createElement('p');safe.textContent=review.comment;item.innerHTML='<div class="review-meta"><strong>@'+(review.username||'cliente')+'</strong><span class="review-stars">'+stars+'</span></div>';item.appendChild(safe);list.appendChild(item)});const summary=ratingSummary(phoneId);document.getElementById('averageRating').textContent=summary.count?summary.average.toFixed(1)+'/5 ('+summary.count+' valoraciones)':'0 valoraciones';renderProductRatings();syncDetailFavorite()}
-document.getElementById('reviewForm').addEventListener('submit',async event=>{event.preventDefault();if(!currentUser){openAuth('login','Inicia sesión para publicar una valoración.');return}const rating=Number(document.getElementById('reviewRating').value),comment=document.getElementById('reviewComment').value.trim();if(!rating){notify('Selecciona las estrellas que quieras dar.');return}if(!comment){document.getElementById('reviewComment').focus();return}const {error}=await supabase.from('reviews').upsert({user_id:currentUser.id,product_id:phoneId,rating,comment},{onConflict:'user_id,product_id'});if(error){notify('No se pudo publicar la valoración. Comprueba que has ejecutado el SQL de AFSTORE.');return}event.currentTarget.reset();selectedRating=0;paintRating();await loadReviews();notify('Tu valoración se ha publicado.')});
-document.querySelectorAll('[data-open-product]').forEach(button=>button.addEventListener('click',()=>showPage('product')));
-document.getElementById('productGrid').addEventListener('click',event=>{if(event.target.closest('[data-open-product]'))showPage('product')});
-
+function renderReviews(){
+ const list=document.getElementById('reviewList');if(!list)return;list.innerHTML='';
+ if(!selectedProduct){list.innerHTML='<p class="support-note">Selecciona un producto para ver sus valoraciones.</p>';return}
+ const items=productReviews(selectedProduct.id);
+ if(!items.length)list.innerHTML='<p class="support-note">Todavía no hay valoraciones. ¡Sé el primero en opinar!</p>';
+ items.forEach(review=>{const item=document.createElement('div');item.className='review-item';const safe=document.createElement('p');safe.textContent=review.comment;const meta=document.createElement('div');meta.className='review-meta';const username=document.createElement('strong');username.textContent='@'+(review.username||'cliente');const rating=document.createElement('span');rating.className='review-stars';rating.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);meta.append(username,rating);item.append(meta,safe);list.appendChild(item)});
+ const summary=ratingSummary(selectedProduct.id);document.getElementById('averageRating').textContent=summary.count?summary.average.toFixed(1)+'/5 ('+summary.count+' valoraciones)':'0 valoraciones';
+}
+function openProductDetail(productId){
+ const product=storeProducts.find(item=>item.id===productId);if(!product)return;selectedProduct=product;
+ const image=document.getElementById('detailProductImage');image.src=product.image_url||'';image.alt=product.name;
+ document.getElementById('detailProductCategory').textContent=product.category||'AFSTORE';
+ document.getElementById('detailProductName').textContent=product.name;
+ document.getElementById('detailProductPrice').textContent=moneyText(product.price);
+ document.getElementById('detailProductDescription').textContent=product.description||'Consulta la información del producto con AFSTORE.';
+ const stock=Number(product.stock||0);
+ document.getElementById('detailProductAvailability').textContent=product.is_demo?'Producto de demostración. No está disponible para compra.':(stock>0?'Existencias registradas: '+stock+' unidades.':'Actualmente sin existencias.')+' Los pedidos y pagos reales todavía no están habilitados.';
+ const add=document.getElementById('addSelectedProductToCart');add.disabled=!!product.is_demo||stock<1;add.style.opacity=add.disabled?'.55':'1';
+ document.getElementById('reviewForm').reset();selectedRating=0;paintRating();showPage('product');loadReviews();syncDetailFavorite();
+}
+document.getElementById('reviewForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(!currentUser){openAuth('login','Inicia sesión para publicar una valoración.');return}if(!selectedProduct)return;
+ const rating=Number(document.getElementById('reviewRating').value),comment=document.getElementById('reviewComment').value.trim();
+ if(!rating){notify('Selecciona las estrellas que quieras dar.');return}if(!comment){document.getElementById('reviewComment').focus();return}
+ const {error}=await supabase.from('reviews').upsert({user_id:currentUser.id,product_id:selectedProduct.id,rating,comment},{onConflict:'user_id,product_id'});
+ if(error){notify('No se pudo publicar la valoración.');return}
+ event.currentTarget.reset();selectedRating=0;paintRating();await loadReviews();notify('Tu valoración se ha publicado.');
+});
+document.getElementById('productGrid').addEventListener('click',event=>{const button=event.target.closest('[data-open-product]');if(button){const card=button.closest('.product');if(card)openProductDetail(card.dataset.productId)}});
 document.querySelectorAll('[data-pick]').forEach(link=>link.addEventListener('click',()=>{chooseCategory(link.dataset.pick);document.getElementById('productos').scrollIntoView({behavior:'smooth'})}));
 supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;currentUsername=currentUser?.user_metadata?.username||"";updateAccountUI();if(currentUser){loadAccountData();loadAddresses()}else{favoriteIds=[];cartItems=[];addressesCache=[];renderFavorites();renderCart();renderAddresses();}});
 refreshAuth().then(()=>{if(currentUser){loadAccountData();loadAddresses()}else{renderAddresses()}});
