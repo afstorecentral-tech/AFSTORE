@@ -836,16 +836,110 @@ document.getElementById('supplierCancelEdit').addEventListener('click',resetSupp
 document.getElementById('refreshSuppliers').addEventListener('click',loadAdminProviders);
 document.getElementById('supplierList').addEventListener('click',async event=>{const edit=event.target.closest('[data-edit-supplier]');const remove=event.target.closest('[data-delete-supplier]');if(edit){const item=supplierCache.find(row=>row.id===edit.dataset.editSupplier);if(!item)return;const form=document.getElementById('supplierForm');Object.entries(item).forEach(([key,value])=>{if(form.elements[key])form.elements[key].value=value??''});document.getElementById('supplierFormTitle').textContent='Editar proveedor';document.getElementById('supplierSaveButton').innerHTML='Guardar cambios <span>→</span>';document.getElementById('supplierCancelEdit').hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'});form.elements.company_name.focus();return}if(remove){const item=supplierCache.find(row=>row.id===remove.dataset.deleteSupplier);if(!item||!confirm('¿Seguro que quieres eliminar a '+item.company_name+' de tus proveedores?'))return;remove.disabled=true;remove.textContent='Eliminando…';const {error}=await supabase.from('suppliers').delete().eq('id',item.id);if(error){console.error('AFSTORE delete supplier:',error);notify('No se pudo eliminar el proveedor.');remove.disabled=false;remove.textContent='Eliminar';return}if(document.getElementById('supplierForm').elements.id.value===item.id)resetSupplierForm();notify('Proveedor eliminado.');await loadAdminProviders();await refreshAdminDashboard()}});
 
+
+function moneyText(value){return value===null||value===undefined?'Consultar precio':Number(value).toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
+function safeProductImage(value){const url=String(value||'').trim();return /^https?:\\/\\//i.test(url)?url:''}
+function renderStoreProducts(){
+ const grid=document.getElementById('productGrid');
+ if(!storeProducts.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><h3>Aún no hay productos publicados</h3><p>Estamos preparando el catálogo de AFSTORE.</p></div>';return}
+ grid.innerHTML=storeProducts.map(product=>{
+  const demo=!!product.is_demo,stock=Number(product.stock||0),image=safeProductImage(product.image_url);
+  const photo=image?'<img src="'+escapeSupportText(image)+'" alt="'+escapeSupportText(product.name)+'" loading="lazy">':'<div class="admin-product-thumb-empty" style="width:100%;height:100%">AF</div>';
+  const badge=demo?'<span class="sample">Producto de muestra</span>':'';
+  const availability=demo?'Demostración':(stock>0?'Disponible · '+stock+' uds.':'Sin existencias');
+  return '<article class="product" data-product-id="'+escapeSupportText(product.id)+'" data-name="'+escapeSupportText(product.name)+'" data-category="'+escapeSupportText(product.category||'')+'"><div class="product-image">'+badge+photo+'<button class="favorite-heart" type="button" data-favorite="'+escapeSupportText(product.id)+'" aria-label="Añadir a favoritos"><span>♡</span></button></div><div class="product-info"><div class="product-type">'+escapeSupportText(product.category||'AFSTORE')+'</div><h3>'+escapeSupportText(product.name)+'</h3><div class="product-bottom"><span class="placeholder">'+(demo?'Ejemplo':escapeSupportText(moneyText(product.price)))+'</span><button class="outline" type="button" data-open-product>Ver producto</button></div><p class="support-note" style="margin:9px 0 0;text-align:left">'+escapeSupportText(availability)+'</p></div></article>';
+ }).join('');
+ syncFavoriteButtons();filterProducts();renderFavorites();
+}
+async function loadStoreProducts(){
+ const {data,error}=await supabase.from('products').select('id,name,slug,description,category,price,image_url,is_published,is_demo,stock,supplier_id').eq('is_published',true).order('created_at',{ascending:false});
+ if(error){console.error('AFSTORE public products:',error);document.getElementById('productGrid').innerHTML='<div class="empty-state" style="grid-column:1/-1"><h3>No se pudo cargar el catálogo</h3><p>Inténtalo de nuevo más tarde.</p></div>';return}
+ storeProducts=data||[];renderStoreProducts();
+}
+let adminProductCache=[];
+let adminSupplierOptions=[];
+function slugifyProduct(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,180)}
+function resetAdminProductForm(){
+ const form=document.getElementById('adminProductForm');form.reset();form.elements.id.value='';form.elements.stock.value='0';form.elements.is_published.checked=false;form.elements.is_demo.checked=false;
+ document.getElementById('adminProductSlug').dataset.edited='';
+ document.getElementById('productFormTitle').textContent='Añadir producto';document.getElementById('adminProductSave').innerHTML='Guardar producto <span>→</span>';document.getElementById('adminProductCancel').hidden=true;
+}
+function renderAdminProducts(){
+ const list=document.getElementById('adminProductList');document.getElementById('adminProductTotal').textContent=String(adminProductCache.length);
+ if(!adminProductCache.length){list.innerHTML='<div class="empty-state"><div class="empty-heart">▤</div><h3>Aún no hay productos</h3><p>Usa el formulario para registrar el primer artículo.</p></div>';return}
+ list.innerHTML=adminProductCache.map(item=>{
+  const supplier=adminSupplierOptions.find(row=>row.id===item.supplier_id);
+  const status=item.is_published?'<span class="admin-product-badge">PUBLICADO</span>':'<span class="admin-product-badge hidden">BORRADOR</span>';
+  const demo=item.is_demo?'<span class="admin-product-badge demo">DEMOSTRACIÓN</span>':'';
+  const image=safeProductImage(item.image_url);
+  const photo=image?'<img class="admin-product-thumb" src="'+escapeSupportText(image)+'" alt="">':'<div class="admin-product-thumb admin-product-thumb-empty">AF</div>';
+  return '<article class="admin-product-card"><div>'+photo+'</div><div class="admin-product-info"><h3>'+escapeSupportText(item.name)+'</h3><div class="admin-product-meta">'+escapeSupportText(item.category||'Sin categoría')+' · '+escapeSupportText(moneyText(item.price))+' · Stock: '+Number(item.stock||0)+(supplier?' · '+escapeSupportText(supplier.company_name):'')+'</div><div class="admin-product-badges">'+status+demo+'</div></div><div class="admin-product-actions"><button type="button" data-edit-product="'+escapeSupportText(item.id)+'">Editar</button><button type="button" class="delete" data-delete-product="'+escapeSupportText(item.id)+'">Eliminar</button></div></article>';
+ }).join('');
+}
+async function loadAdminProducts(){
+ if(!currentUser||!isAdmin)return;
+ const list=document.getElementById('adminProductList');list.innerHTML='<div class="empty-state"><h3>Cargando productos…</h3></div>';
+ const [productsResult,suppliersResult]=await Promise.all([
+  supabase.from('products').select('id,name,slug,description,category,price,image_url,is_published,is_demo,stock,supplier_id,created_at,updated_at').order('created_at',{ascending:false}),
+  supabase.from('suppliers').select('id,company_name,status').order('company_name',{ascending:true})
+ ]);
+ if(productsResult.error){console.error('AFSTORE admin products:',productsResult.error);list.innerHTML='<div class="empty-state"><h3>No se pudieron cargar los productos</h3><p>Comprueba la conexión y vuelve a actualizar.</p></div>';return}
+ adminProductCache=productsResult.data||[];adminSupplierOptions=(suppliersResult.data||[]).filter(row=>row.status==='active');
+ const select=document.getElementById('adminProductSupplier'),current=select.value;
+ select.innerHTML='<option value="">Sin proveedor asignado</option>'+adminSupplierOptions.map(row=>'<option value="'+escapeSupportText(row.id)+'">'+escapeSupportText(row.company_name)+'</option>').join('');
+ select.value=current;renderAdminProducts();
+}
+function adminProductValues(form){
+ const name=String(form.elements.name.value||'').trim();
+ const slug=String(form.elements.slug.value||'').trim()||slugifyProduct(name);
+ return {name,slug,description:String(form.elements.description.value||'').trim()||null,category:String(form.elements.category.value||'').trim(),price:form.elements.price.value===''?null:Number(form.elements.price.value),image_url:String(form.elements.image_url.value||'').trim()||null,stock:Number(form.elements.stock.value||0),supplier_id:form.elements.supplier_id.value||null,is_published:form.elements.is_published.checked,is_demo:form.elements.is_demo.checked};
+}
+document.getElementById('adminProductForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(!currentUser||!isAdmin){notify('No tienes permiso para gestionar productos.');return}
+ const form=event.currentTarget;if(!form.reportValidity())return;
+ const id=form.elements.id.value,values=adminProductValues(form),button=document.getElementById('adminProductSave');button.disabled=true;button.textContent='Guardando…';
+ try{
+  const result=id?await supabase.from('products').update({...values,updated_at:new Date().toISOString()}).eq('id',id):await supabase.from('products').insert(values);
+  if(result.error)throw result.error;
+  notify(id?'Producto actualizado.':'Producto guardado correctamente.');
+  resetAdminProductForm();await loadAdminProducts();await loadStoreProducts();await refreshAdminDashboard();
+ }catch(error){console.error('AFSTORE save product:',error);notify(error?.message||'No se pudo guardar el producto. Comprueba que el identificador web no esté repetido.')}
+ finally{button.disabled=false;if(!form.elements.id.value)button.innerHTML='Guardar producto <span>→</span>'}
+});
+document.getElementById('adminProductName').addEventListener('input',event=>{const slug=document.getElementById('adminProductSlug');if(!slug.dataset.edited)slug.value=slugifyProduct(event.target.value)});
+document.getElementById('adminProductSlug').addEventListener('input',event=>{event.target.dataset.edited=event.target.value?'1':''});
+document.getElementById('adminProductCancel').addEventListener('click',resetAdminProductForm);
+document.getElementById('refreshAdminProducts').addEventListener('click',loadAdminProducts);
+document.getElementById('adminProductList').addEventListener('click',async event=>{
+ const edit=event.target.closest('[data-edit-product]'),remove=event.target.closest('[data-delete-product]');
+ if(edit){
+  const item=adminProductCache.find(row=>row.id===edit.dataset.editProduct);if(!item)return;
+  const form=document.getElementById('adminProductForm');
+  ['id','name','slug','description','category','price','image_url','stock','supplier_id'].forEach(key=>{if(form.elements[key])form.elements[key].value=item[key]??''});
+  form.elements.is_published.checked=!!item.is_published;form.elements.is_demo.checked=!!item.is_demo;
+  document.getElementById('adminProductSlug').dataset.edited='1';
+  document.getElementById('productFormTitle').textContent='Editar producto';document.getElementById('adminProductSave').innerHTML='Guardar cambios <span>→</span>';document.getElementById('adminProductCancel').hidden=false;
+  form.scrollIntoView({behavior:'smooth',block:'start'});form.elements.name.focus();return;
+ }
+ if(remove){
+  const item=adminProductCache.find(row=>row.id===remove.dataset.deleteProduct);
+  if(!item||!confirm('¿Seguro que quieres eliminar "'+item.name+'"? Si tiene referencias guardadas, la base de datos puede impedir su eliminación.'))return;
+  remove.disabled=true;remove.textContent='Eliminando…';
+  const {error}=await supabase.from('products').delete().eq('id',item.id);
+  if(error){console.error('AFSTORE delete product:',error);notify('No se pudo eliminar. Puede tener favoritos, valoraciones o artículos en carritos. Prueba a quitar la publicación en su lugar.');remove.disabled=false;remove.textContent='Eliminar';return}
+  if(document.getElementById('adminProductForm').elements.id.value===item.id)resetAdminProductForm();
+  notify('Producto eliminado.');await loadAdminProducts();await loadStoreProducts();await refreshAdminDashboard();
+ }
+});
+
 document.getElementById('refreshAdminDashboard').addEventListener('click',loadAdminDashboard);
-function showPage(page){const adminPages=['admin-support','admin-providers','admin-dashboard'];if(adminPages.includes(page)&&(!currentUser||!isAdmin)){notify('No tienes permiso para acceder a esta sección.');page='home'}document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';document.getElementById('addressesView').hidden=page!=='addresses';document.getElementById('productDetailView').hidden=page!=='product';document.getElementById('cartView').hidden=page!=='cart';document.getElementById('adminSupportView').hidden=page!=='admin-support';document.getElementById('adminProvidersView').hidden=page!=='admin-providers';document.getElementById('adminDashboardView').hidden=page!=='admin-dashboard';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites();if(page==='addresses'){renderAddresses();if(!currentUser)openAuth('login','Inicia sesión para gestionar tus direcciones.')}if(page==='cart')renderCart();if(page==='product')renderReviews();if(page==='admin-dashboard')loadAdminDashboard();if(page==='admin-support')loadAdminSupportInbox();if(page==='admin-providers')loadAdminProviders()}
+function showPage(page){const adminPages=['admin-support','admin-providers','admin-dashboard','admin-products'];if(adminPages.includes(page)&&(!currentUser||!isAdmin)){notify('No tienes permiso para acceder a esta sección.');page='home'}document.getElementById('homeContent').hidden=page!=='home';document.getElementById('favoritesView').hidden=page!=='favorites';document.getElementById('supportView').hidden=page!=='support';document.getElementById('addressesView').hidden=page!=='addresses';document.getElementById('productDetailView').hidden=page!=='product';document.getElementById('cartView').hidden=page!=='cart';document.getElementById('adminSupportView').hidden=page!=='admin-support';document.getElementById('adminProvidersView').hidden=page!=='admin-providers';document.getElementById('adminProductsView').hidden=page!=='admin-products';document.getElementById('adminDashboardView').hidden=page!=='admin-dashboard';closeRightMenu();closeCatalog();window.scrollTo({top:0,behavior:'smooth'});if(page==='favorites')renderFavorites();if(page==='addresses'){renderAddresses();if(!currentUser)openAuth('login','Inicia sesión para gestionar tus direcciones.')}if(page==='cart')renderCart();if(page==='product')renderReviews();if(page==='admin-dashboard')loadAdminDashboard();if(page==='admin-support')loadAdminSupportInbox();if(page==='admin-providers')loadAdminProviders();if(page==='admin-products')loadAdminProducts()}
 document.querySelectorAll('[data-right-home],[data-go-home]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage('home')}));
 document.querySelectorAll('[data-view-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=link.dataset.viewTarget;showPage(target==='favoritos'?'favorites':target==='direcciones'?'addresses':'support')}));document.querySelectorAll('[data-admin-target]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage(link.dataset.adminTarget)}));document.querySelectorAll('[data-admin-back]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage('home')}));
 document.getElementById('supportForm').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const submit=form.querySelector('button[type="submit"]');const value=name=>String(form.elements[name].value||'').trim();submit.disabled=true;submit.textContent='Enviando…';try{const {error}=await supabase.from('support_messages').insert({user_id:currentUser?.id||null,customer_name:value('name'),customer_email:value('email'),message:value('message')});if(error)throw error;form.reset();notify('Tu consulta se ha enviado correctamente. AFSTORE la revisará pronto.');}catch(error){console.error('AFSTORE support submit:',error);notify('No se pudo enviar la consulta. Inténtalo de nuevo.')}finally{submit.disabled=false;submit.innerHTML='Enviar consulta <span>→</span>'}});
 renderFavorites();
 
-const phoneId='00000000-0000-4000-8000-000000000005';
-let cartItems=[];
-let reviews=[];
+
 async function loadFavorites(){
  if(!currentUser){favoriteIds=[];renderFavorites();return}
  const {data,error}=await supabase.from('favorites').select('product_id').eq('user_id',currentUser.id);
@@ -934,7 +1028,7 @@ document.getElementById('productGrid').addEventListener('click',event=>{const bu
 document.querySelectorAll('[data-pick]').forEach(link=>link.addEventListener('click',()=>{chooseCategory(link.dataset.pick);document.getElementById('productos').scrollIntoView({behavior:'smooth'})}));
 supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;currentUsername=currentUser?.user_metadata?.username||"";updateAccountUI();if(currentUser){loadAccountData();loadAddresses()}else{favoriteIds=[];cartItems=[];addressesCache=[];renderFavorites();renderCart();renderAddresses();}});
 refreshAuth().then(()=>{if(currentUser){loadAccountData();loadAddresses()}else{renderAddresses()}});
-loadReviews();
+loadStoreProducts();
 </script>
 </body>
 </html>
